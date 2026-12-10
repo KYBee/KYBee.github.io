@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Avatar from './Avatar.astro';
+import TechTag from './TechTag.astro';
 
 interface Props {
   lang: 'ko' | 'en';
@@ -384,7 +385,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
                 </span>
               ))}
               {item.tags.map((tag) => (
-                <span class="tag-pill">{tag}</span>
+                <TechTag name={tag} />
               ))}
             </div>
           </div>
@@ -453,7 +454,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
                   {emoji} {count}
                 </span>
               ))}
-              <span class="tag-pill">{project.tech}</span>
+              {project.tech.split(',').map((tech) => <TechTag name={tech.trim()} />)}
               {project.badge && <span class="badge-pill">{project.badge}</span>}
             </div>
           </div>
@@ -478,7 +479,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
               <p class="skill-category">{group.category}</p>
               <div class="reactions">
                 {group.items.map((item) => (
-                  <span class="tag-pill">{item}</span>
+                  <TechTag name={item} />
                 ))}
               </div>
             </div>
@@ -1273,7 +1274,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
   }
 
   .reaction-pill,
-  .tag-pill,
+  :global(.tag-pill),
   .badge-pill {
     display: inline-flex;
     align-items: center;
@@ -1284,12 +1285,24 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     color: var(--pill-text);
   }
 
-  .tag-pill {
+  :global(.tag-pill) {
+    gap: var(--space-1);
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: var(--fs-tag);
     color: var(--text-secondary);
     border: 1px solid var(--border);
     background: transparent;
+  }
+
+  :global(.tech-icon) {
+    width: var(--tech-icon-size);
+    height: var(--tech-icon-size);
+    flex: none;
+    object-fit: contain;
+    padding: 1px;
+    border-radius: var(--radius-sm);
+    background: var(--tech-icon-bg); /* keeps dark logos visible in dark theme */
   }
 
   .badge-pill {

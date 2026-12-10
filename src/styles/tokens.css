@@ -37,6 +37,8 @@
   --content-padding-x-tablet: 2rem;
   --profile-panel-width: 360px;
   --control-size: 44px;
+  --tech-icon-size: 1rem;
+  --tech-icon-bg: #ffffff;
   --community-icon-bg: #1a1d21; /* Preserve white official marks in both themes */
 
   /* Spacing scale */
