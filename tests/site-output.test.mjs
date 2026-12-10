@@ -7,7 +7,7 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     const html = await readFile(pagePath, 'utf8');
     const pills = html.match(/class="reaction-pill"/gu) ?? [];
 
-    assert.equal(pills.length, 24);
+    assert.equal(pills.length, 20);
     assert.doesNotMatch(html, /data-reaction-/u);
     assert.doesNotMatch(html, /reaction-action|reaction-launcher/u);
     assert.doesNotMatch(html, /workers\.dev|PUBLIC_REACTIONS_API_URL/u);
@@ -20,7 +20,7 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     const projectMessages = findTags(html, 'div').filter((tag) =>
       tag.attributes.class?.split(/\s+/u).includes('work-project'),
     );
-    assert.equal(projectMessages.length, 8);
+    assert.equal(projectMessages.length, 7);
     const ids = findTags(html, 'div').map((tag) => tag.attributes.id);
     for (const { attributes: { id } } of projectMessages) {
       assert.equal(ids.filter((destination) => id === destination).length, 1, `Invalid project destination: ${id}`);

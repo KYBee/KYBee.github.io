@@ -2,7 +2,7 @@ company: MINDsLab (now maum.ai)
 role: Software Engineering Intern (Biz AI)
 period: Jul 2020 – Dec 2020
 location: Pangyo
-summary: Backend maintenance for an AI identification/tracking system — test server monitoring and incident response
+summary: "I maintained the backend of an AI identification and tracking system, monitoring test servers and responding to incidents."
 tags: [Python, Flask]
 lang: en
 order: 70
