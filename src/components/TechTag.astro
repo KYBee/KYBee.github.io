@@ -1,0 +1,54 @@
+---
+// Tag with a technology icon. Icon files live in public/tech/ (see SOURCES.md).
+// A new tech name needs an entry here; the site output test fails without one.
+const icons: Record<string, string> = {
+  Java: 'java',
+  'Spring Boot': 'spring',
+  Python: 'python',
+  FastAPI: 'fastapi',
+  Django: 'django',
+  Flask: 'flask',
+  'Node.js': 'nodejs',
+  DynamoDB: 'dynamodb',
+  RDS: 'rds',
+  Cassandra: 'cassandra',
+  MySQL: 'mysql',
+  Kafka: 'kafka',
+  'AWS EC2': 'ec2',
+  'AWS EKS': 'eks',
+  'AWS Lambda': 'lambda',
+  S3: 's3',
+  Athena: 'athena',
+  'GitHub Actions': 'github-actions',
+  InfluxDB: 'influxdb',
+  Grafana: 'grafana',
+  Airflow: 'airflow',
+  PySpark: 'spark',
+  'Jupyter Notebook': 'jupyter',
+  JavaScript: 'javascript',
+  TypeScript: 'typescript',
+  React: 'react',
+  Vue: 'vue',
+  Electron: 'electron',
+  tmux: 'tmux',
+  WebSocket: 'websocket',
+  LLM: 'llm',
+  RAG: 'rag',
+  'Test Automation': 'test',
+  기획: 'planning',
+  'Product Planning': 'planning',
+  PM: 'pm',
+};
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const src = name === 'SOPT' ? '/communities/sopt.png' : icons[name] && `/tech/${icons[name]}.svg`;
+---
+
+<span class="tag-pill tech-tag">
+  {src && <img class="tech-icon" src={src} alt="" width="16" height="16" loading="lazy" decoding="async" />}
+  {name}
+</span>

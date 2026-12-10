@@ -25,3 +25,10 @@
 - 확인: `npm run verify`(테스트, 콘텐츠 검사, 빌드, 사이트 검사 26개) 통과.
 - 결정: 이 워크트리는 머지 안 된 PR #23 커밋(`d79b6d4`)에서 시작돼, `git reset --keep d5d0543`(PR #22 최신 커밋)으로 맞춤. #23 내용이 #22에 섞여 배포되는 것을 막기 위해서. 되돌리기: `git merge origin/bridge/kybee-github-io-board-12`.
 - 남은 일: PR #23은 `src/styles/tokens.css`가 #22와 충돌하므로 #22 머지 뒤에 풀어야 함.
+
+### 추가 요청 (PR #22 tokens.css 충돌 해결, 2026-12-11)
+
+- 충돌: `src/styles/tokens.css` 한 곳. #22의 `--company-icon-bg`와 PR #23(main에 머지됨)의 `--tech-icon-size`·`--tech-icon-bg`가 같은 위치에 추가됨.
+- 해결: 세 변수를 모두 남김. 다른 파일은 자동 병합.
+- 확인: `npm run verify`(테스트, 콘텐츠 검사, 빌드, 사이트 검사 28개) 통과. 화면은 직접 열어보지 않음.
+- 브랜치: `bridge/kybee-github-io-board-13-4`(`origin/bridge/kybee-github-io-board-13` + `origin/main`). 푸시·머지는 하지 않음.

@@ -38,6 +38,8 @@
   --profile-panel-width: 360px;
   --control-size: 44px;
   --company-icon-bg: #ffffff; /* Company marks are drawn for light backgrounds */
+  --tech-icon-size: 1rem;
+  --tech-icon-bg: #ffffff;
   --community-icon-bg: #1a1d21; /* Preserve white official marks in both themes */
 
   /* Spacing scale */
