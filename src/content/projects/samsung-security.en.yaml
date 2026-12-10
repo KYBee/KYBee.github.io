@@ -3,12 +3,11 @@ role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
 title: "Automating Vulnerable Package Analysis and Update PRs"
-summary: "I built Security Bot to keep up with Dependabot security issues across legacy repositories. It automates issue collection, version analysis, and update PR preparation."
+summary: "Each Dependabot security issue across several legacy repositories meant choosing a fix and preparing an update PR."
 bullets:
-  - "GitHub Actions periodically checks repositories and groups security issues by package."
-  - "The LLM analyzes CVE details, current versions, and package configurations to suggest a target version."
-  - "When the target version is clear, a script updates package configuration and creates a PR with a review request. Cases requiring a decision include candidate versions and supporting reasons."
-  - "Maintainers review changes and test results before merging. I also built a web dashboard showing issues and PR status across repositories. The bot and dashboard remain in regular use."
+  - "Built Security Bot: GitHub Actions groups issues by package, and an LLM analyzes CVE details, current versions, and package configurations to suggest a target version."
+  - "When the version is clear, a script opens a PR with a review request; cases needing a decision come with candidate versions and reasons."
+  - "Kept maintainers reviewing before merge and added a dashboard of status across repositories; both remain in regular use."
 tags: [GitHub Actions, Python, LLM]
 lang: en
-order: 55
+order: 35

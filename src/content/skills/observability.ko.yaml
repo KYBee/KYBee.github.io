@@ -1,4 +1,4 @@
 category: Observability
-items: [OpenTelemetry, InfluxDB, Grafana, Prometheus]
+items: [InfluxDB, Grafana]
 lang: ko
 order: 40
