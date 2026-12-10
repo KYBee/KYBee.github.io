@@ -316,7 +316,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
         <h1># {t.channels.experience}</h1>
         <p class="channel-topic">{t.topics.experience}</p>
       </header>
-      <div class="message">
+      <div class="message message-grouped">
         <div class="avatar"><Avatar initials={initials} size={44} /></div>
         <div class="message-body">
           <div class="message-meta">
@@ -398,7 +398,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
         <p class="channel-topic">{t.topics['community-activities']}</p>
       </header>
       {about.activities && about.activities.length > 0 && (
-        <div class="message">
+        <div class="message message-grouped">
           <div class="avatar"><Avatar initials={initials} size={44} /></div>
           <div class="message-body">
             <div class="message-meta">
@@ -1149,6 +1149,11 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     background: var(--bg-elevated);
   }
 
+  /* 항목이 여러 개인 메시지는 전체 대신 항목별로 호버를 표시한다 */
+  .message-grouped:hover {
+    background: transparent;
+  }
+
   .avatar {
     flex-shrink: 0;
     width: var(--message-avatar-size);
@@ -1293,6 +1298,17 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     font-weight: 600;
   }
 
+  .job-group {
+    border-radius: var(--radius-md);
+    transition: background-color 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  /* 레이아웃을 바꾸지 않고 호버 영역만 바깥으로 넓힌다 */
+  .job-group:hover {
+    background: var(--bg-elevated);
+    box-shadow: 0 0 0 var(--space-2) var(--bg-elevated);
+  }
+
   .job-group + .job-group {
     margin-top: var(--space-5);
   }
@@ -1380,6 +1396,11 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--bg-elevated);
+    transition: border-color 0.1s ease;
+  }
+
+  .community-card:hover {
+    border-color: var(--text-muted);
   }
 
   .community-card-header {
