@@ -2,6 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
+icon: /companies/samsung.jpg
 title: "Mobile Backup E2E Test Automation and Daily Quality Reporting"
 summary: "Real-device E2E verification tests had to be run and compiled by hand every day."
 bullets:

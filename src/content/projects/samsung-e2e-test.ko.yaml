@@ -2,6 +2,7 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
+icon: /companies/samsung.jpg
 title: "모바일 백업 E2E 테스트 자동화와 일일 품질 리포트 구축"
 summary: "실단말 E2E 검증 테스트를 매일 수동으로 실행하고 결과를 취합해야 했습니다."
 bullets:

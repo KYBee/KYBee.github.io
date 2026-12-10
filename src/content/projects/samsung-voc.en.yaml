@@ -2,6 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
+icon: /companies/samsung.jpg
 title: "Building a Web Tool for Backup VOC Analysis"
 summary: "To investigate customer issues, client developers had to ask server developers for logs again and again, which delayed resolution."
 bullets:

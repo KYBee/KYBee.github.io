@@ -34,7 +34,7 @@ const certifications = [...certEntries].sort(byOrder).map((e) => e.data);
 const skills = [...skillEntries].sort(byOrder).map((e) => e.data);
 
 type ProjectData = CollectionEntry<'projects'>['data'] & { anchorId: string };
-type ProjectGroup = { company: string; role: string; period: string; location?: string; items: ProjectData[] };
+type ProjectGroup = { company: string; role: string; period: string; location?: string; icon?: string; items: ProjectData[] };
 
 const projectGroups: ProjectGroup[] = [];
 for (const p of projects) {
@@ -42,7 +42,7 @@ for (const p of projects) {
   if (last && last.company === p.company && last.role === p.role && last.period === p.period) {
     last.items.push(p);
   } else {
-    projectGroups.push({ company: p.company, role: p.role, period: p.period, location: p.location, items: [p] });
+    projectGroups.push({ company: p.company, role: p.role, period: p.period, location: p.location, icon: p.icon, items: [p] });
   }
 }
 
@@ -326,11 +326,14 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
           {projectGroups.map((group, gi) => (
             <div class="job-group">
               <div class="job-header">
-                <p class="job-company">{group.company}</p>
-                <p class="job-role">{formatRole(group.role)}</p>
-                <p class="job-meta">
-                  {group.period}{group.location ? ` · ${group.location}` : ''}
-                </p>
+                {group.icon && <img class="job-icon" src={group.icon} alt="" width="44" height="44" decoding="async" />}
+                <div>
+                  <p class="job-company">{group.company}</p>
+                  <p class="job-role">{formatRole(group.role)}</p>
+                  <p class="job-meta">
+                    {group.period}{group.location ? ` · ${group.location}` : ''}
+                  </p>
+                </div>
               </div>
               {gi === 0 ? (
                 <>
@@ -1323,7 +1326,7 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
   }
 
   .job-group + .job-group {
-    margin-top: var(--space-5);
+    margin-top: var(--space-6);
   }
 
   .job-subtitle {
@@ -1371,6 +1374,18 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
   .job-header {
     max-width: var(--content-max-width);
     margin: 0 0 var(--space-tight);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .job-icon {
+    flex-shrink: 0;
+    object-fit: contain;
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--company-icon-bg);
   }
 
   .job-company {

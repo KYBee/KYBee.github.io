@@ -2,6 +2,7 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
+icon: /companies/samsung.jpg
 title: "AI Agent 세션 관리 도구 AgentHub 개발과 배포"
 summary: "AI Agent를 여러 터미널에서 돌리면 진행 상태와 입력, 승인 대기를 한눈에 확인하기 어려웠습니다."
 bullets:

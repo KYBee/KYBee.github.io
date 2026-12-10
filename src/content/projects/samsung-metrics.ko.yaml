@@ -2,6 +2,7 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
+icon: /companies/samsung.jpg
 title: "사용자 체감 백업, 복원 성공률 지표와 품질 개선"
 summary: "API 하나하나의 성공률로는 사용자가 백업과 복원을 끝까지 완료했는지 알 수 없었습니다."
 bullets:

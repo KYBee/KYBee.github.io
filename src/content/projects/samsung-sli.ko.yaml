@@ -2,6 +2,7 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
+icon: /companies/samsung.jpg
 title: "SLI/SLO 이상 분석과 리포팅 자동화"
 summary: "지표가 기준치 아래로 떨어질 때마다 로그를 모으고 서버 코드와 비교해 원인을 정리하는 데 최대 4시간이 걸렸습니다."
 bullets:

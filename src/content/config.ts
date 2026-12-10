@@ -9,6 +9,7 @@ const projects = defineCollection({
     role: z.string(),
     period: z.string(),
     location: z.string().optional(),
+    icon: z.string().optional(),
     title: z.string().optional(),
     summary: z.string().optional(),
     bullets: z.array(z.string()).max(4).optional(),

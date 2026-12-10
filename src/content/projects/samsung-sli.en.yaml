@@ -2,6 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
+icon: /companies/samsung.jpg
 title: "SLI/SLO Anomaly Analysis and Reporting Automation"
 summary: "Each time a metric fell below its threshold, gathering logs and comparing them with server code to find the cause took up to four hours."
 bullets:
