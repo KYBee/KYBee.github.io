@@ -2,6 +2,7 @@ company: 마인즈랩 (현 maum.ai)
 role: 개발 인턴 (Biz AI팀)
 period: 2020.07 – 2020.12
 location: 판교
+icon: /companies/maumai.png
 summary: "AI 식별/추적 시스템의 백엔드를 유지보수하면서 테스트 서버를 모니터링하고 장애에 대응했습니다."
 tags: [Python, Flask]
 lang: ko

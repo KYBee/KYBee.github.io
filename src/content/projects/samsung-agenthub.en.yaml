@@ -2,6 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
+icon: /companies/samsung.jpg
 title: "AgentHub: AI Agent Session Manager"
 summary: "Running AI agents across many terminals made it hard to see progress and input or approval waits at a glance."
 bullets:

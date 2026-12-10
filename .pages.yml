@@ -372,6 +372,9 @@ content:
       - name: location
         label: 위치
         type: string
+      - name: icon
+        label: 회사 아이콘 경로
+        type: string
       - name: title
         label: 프로젝트명
         type: string

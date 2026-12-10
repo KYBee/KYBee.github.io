@@ -2,6 +2,7 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
+icon: /companies/samsung.jpg
 title: "취약 패키지 업데이트 분석과 PR 생성 자동화"
 summary: "여러 레거시 저장소의 Dependabot 보안 이슈마다 수정 방향을 정리하고 업데이트 PR을 준비해야 했습니다."
 bullets:

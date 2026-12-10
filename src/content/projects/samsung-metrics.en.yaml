@@ -2,6 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
+icon: /companies/samsung.jpg
 title: "User-Perceived Backup and Restore Quality"
 summary: "Per-API success rates could not tell whether users actually finished their backups and restores."
 bullets:

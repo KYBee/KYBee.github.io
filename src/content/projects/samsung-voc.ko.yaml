@@ -2,6 +2,7 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
+icon: /companies/samsung.jpg
 title: "백업 VOC 분석 운영 웹 개발"
 summary: "클라이언트 개발자가 VOC 원인을 확인하려면 서버 개발자에게 여러 번 로그를 요청해야 해 처리가 늦어졌습니다."
 bullets:
