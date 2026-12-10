@@ -21,3 +21,9 @@ PR #23 머지 실패 확인.
 - 원인(추정): PR 생성(14:56:54 UTC) 후 `verify`가 14:57:24에 끝났다. 그 전에 머지를 시도해 필수 검사에 막힌 것으로 보인다.
 - 검증: `npm run verify` 통과.
 - 남은 일: 보드가 다시 머지. 새 커밋을 올리면 `verify`가 다시 도니 통과한 뒤 머지해야 한다.
+
+2026-12-11 같은 요청 재확인 (브랜치 `bridge/kybee-github-io-board-12-3`, PR 브랜치 `b92dbe8` 기준).
+
+- 충돌: 없음. `git merge origin/main`(`fec7fb0`) 결과 `Already up to date`.
+- PR #23: `OPEN` / `MERGEABLE` / `CLEAN`, `verify` 통과 (이 기록을 올리기 전 head `b92dbe8` 기준).
+- 검증: `npm run verify` 통과 (테스트 28/28).
