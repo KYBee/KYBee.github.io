@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 
 for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
@@ -1031,3 +1031,16 @@ test('dist does not contain root crawler-control artifacts', async () => {
     'Expected no root sitemap files',
   );
 });
+
+for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
+  test(`${pagePath} shows an existing icon on every tech tag`, async () => {
+    const html = await readFile(pagePath, 'utf8');
+    const tags = [...html.matchAll(/<span\b[^>]*class="tag-pill[^"]*"[^>]*>([\s\S]*?)<\/span>/gu)];
+    assert.ok(tags.length > 0, 'Expected tech tags');
+    for (const [, body] of tags) {
+      const src = body.match(/<img\b[^>]*src="([^"]+)"/u)?.[1];
+      assert.ok(src, `Missing icon: ${body.trim()}`);
+      await access(`dist${src}`);
+    }
+  });
+}
