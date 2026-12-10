@@ -27,3 +27,10 @@ PR #23 머지 실패 확인.
 - 충돌: 없음. `git merge origin/main`(`fec7fb0`) 결과 `Already up to date`.
 - PR #23: `OPEN` / `MERGEABLE` / `CLEAN`, `verify` 통과 (이 기록을 올리기 전 head `b92dbe8` 기준).
 - 검증: `npm run verify` 통과 (테스트 28/28).
+
+2026-12-11 세 번째 확인 (브랜치 `bridge/kybee-github-io-board-12-4`, PR head `d79b6d4` 기준).
+
+- 충돌: 없음. 푼 파일도 없다. `origin/main`(`fec7fb0`)은 이미 이 브랜치에 들어 있다.
+- PR #23: `OPEN` / `MERGEABLE` / `CLEAN`, `verify` 통과.
+- 원인(추정): 필수 검사 `verify`가 끝나기 전에 머지를 시도한 것. 푸시할 때마다 검사가 약 30초 다시 돈다. 지금 보드 코드(`board/boardlib/ship.py`)에는 검사를 기다렸다 머지하는 처리가 있다.
+- 검증: `npm run verify` 통과 (테스트 28/28).
