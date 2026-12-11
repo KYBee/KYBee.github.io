@@ -22,7 +22,7 @@
   --lh-body: 1.75;
   --ls-body: -0.01em;
 
-  --fs-tag: 0.75rem; /* 12px — tech tags */
+  --fs-tag: 0.8125rem; /* 13px — tech tags */
   --fs-summary: 0.875rem; /* 14px — one-line summary */
   --fs-bullet: 0.9375rem; /* 15px — bullet body text */
   --fs-metric: 0.9375rem; /* 15px — metric pill */

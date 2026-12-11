@@ -4,7 +4,7 @@ period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.jpg
 title: "Building a Web Tool for Backup VOC Analysis"
-summary: "To investigate customer issues, client developers had to ask server developers for logs again and again, which delayed resolution."
+summary: "Brought VOC resolution from at least a day to within a day. Replaced repeated log requests to server developers with lookups client developers run themselves."
 bullets:
   - "Selected five lookups that client developers commonly used, and handled the web design, frontend, and backend development."
   - "The backend calls internal APIs or runs Athena queries through Lambda from the entered conditions, with filters and Markdown export for analysis."

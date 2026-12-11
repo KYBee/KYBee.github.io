@@ -4,7 +4,7 @@ period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.jpg
 title: "Mobile Backup E2E Test Automation and Daily Quality Reporting"
-summary: "Real-device E2E verification tests had to be run and compiled by hand every day."
+summary: "Automated the daily manual runs and result compilation of real-device E2E verification, and cut the privacy check from 18 minutes to 2."
 bullets:
   - "Analyzed client code, automated core scenarios on real devices, and built a daily pipeline covering test runs, evidence collection, personal data masking, failure classification, and reports."
   - "Visualized results as a device-and-test heatmap to find and fix tests that were repeatedly flaky on specific models."

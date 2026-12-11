@@ -4,11 +4,11 @@ period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.jpg
 title: "AgentHub: AI Agent Session Manager"
-summary: "Running AI agents across many terminals made it hard to see progress and input or approval waits at a glance."
+summary: "Built a session manager that developers use in their work, making progress and input or approval waits of AI agents across many terminals visible at a glance."
 bullets:
   - "Grouped tmux sessions by working directory and highlighted states that needed attention or intervention."
   - "Connected users directly to each session terminal to enter instructions and continue their work."
-  - "Handled planning, Electron and React app development, and internal Tool Store deployment independently. Other developers use the tool in their work."
+  - "Handled planning, Electron and React app development, and internal Tool Store deployment independently."
 metric: "Ranked #3 in recommendations among 15 tools"
 tags: [TypeScript, React, Electron, tmux, WebSocket]
 lang: en

@@ -4,11 +4,11 @@ period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.jpg
 title: "Automating Vulnerable Package Analysis and Update PRs"
-summary: "Each Dependabot security issue across several legacy repositories meant choosing a fix and preparing an update PR."
+summary: "Automated vulnerable package analysis through update PRs, still in regular use. Targeted the work of choosing a fix and preparing a PR for each Dependabot issue across several legacy repositories."
 bullets:
   - "Built Security Bot: GitHub Actions groups issues by package, and an LLM analyzes CVE details, current versions, and package configurations to suggest a target version."
   - "When the version is clear, a script opens a PR with a review request; cases needing a decision come with candidate versions and reasons."
-  - "Kept maintainers reviewing before merge and added a dashboard of status across repositories; both remain in regular use."
+  - "Kept maintainers reviewing before merge and added a dashboard of status across repositories."
 tags: [GitHub Actions, Python, LLM]
 lang: en
 order: 35

@@ -3,7 +3,7 @@ role: Software Engineering Intern (IT Planning)
 period: Sep 2021 – Dec 2021
 location: Seoul
 icon: /companies/shinyoung.png
-summary: "During the mobile trading system renewal, I first added a Node.js test server and checks, then migrated screens and modules in stages. I compared each stage with the previous version and documented test criteria and differences for the team."
+summary: "Migrated screens and modules in stages for the mobile trading system renewal, after first adding a Node.js test server and checks. Compared each stage with the previous version and documented test criteria and differences for the team."
 tags: [JavaScript, Node.js]
 lang: en
 order: 60
