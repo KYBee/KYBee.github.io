@@ -1,6 +1,6 @@
 name: SSAFY Attendance Excuse Generator
 tech: Vue, AWS EC2
-description: To replace printing, handwriting, and scanning attendance excuses, I built a service that generates the PDF from a few form inputs. I built it with Vue and ran it on AWS EC2 for about three years, during which it was used over 10,000 times.
+description: "An attendance excuse PDF generator used over 10,000 times. Replaced printing, handwriting, and scanning with a few form inputs; built with Vue and ran on AWS EC2 for about three years."
 lang: en
 order: 5
 url: https://github.com/ssafy-attendance/Server

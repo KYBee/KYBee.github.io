@@ -1,6 +1,6 @@
 name: SSAFY 출결 소명서 생성기
 tech: Vue, AWS EC2
-description: 출결 소명서를 출력해 작성하고 다시 스캔하던 불편을 없애려고, 필요한 값만 입력하면 PDF가 만들어지는 서비스를 개발했습니다. Vue로 구현해 AWS EC2에서 약 3년간 운영했고, 누적 1만 회 넘게 사용됐습니다.
+description: "누적 1만 회 넘게 사용된 출결 소명서 PDF 생성 서비스. 출력해 작성하고 다시 스캔하던 불편을 필요한 값 입력만으로 해결, Vue로 구현해 AWS EC2에서 약 3년간 운영"
 lang: ko
 order: 5
 url: https://github.com/ssafy-attendance/Server
