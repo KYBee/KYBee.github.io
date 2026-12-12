@@ -2,7 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
-icon: /companies/samsung.jpg
+icon: /companies/samsung.png
 title: "A Shared Log Query Tool with Jupyter and PySpark"
 summary: "Replaced the query code each teammate wrote in Jupyter with a shared interface, after support for the existing log analysis tool ended."
 bullets:

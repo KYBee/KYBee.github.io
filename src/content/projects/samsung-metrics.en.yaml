@@ -2,7 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
-icon: /companies/samsung.jpg
+icon: /companies/samsung.png
 title: "User-Perceived Backup and Restore Quality"
 summary: "Raised daily user-perceived backup success from about 70% to about 95%. Measured whether users actually finished backups and restores, which per-API success rates could not show."
 bullets:

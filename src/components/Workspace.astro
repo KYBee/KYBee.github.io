@@ -109,6 +109,9 @@ const copy = {
     also: '그 외',
     certifications: '자격증',
     languages: '어학',
+    certName: '이름',
+    certIssuer: '발급기관',
+    certDate: '취득일',
     responsibilities: '담당 업무',
     communitySite: '커뮤니티',
     dateNotProvided: '취득일 미기재',
@@ -160,6 +163,9 @@ const copy = {
     also: 'Also',
     certifications: 'Certifications',
     languages: 'Languages',
+    certName: 'Name',
+    certIssuer: 'Issuer',
+    certDate: 'Date',
     responsibilities: 'Responsibilities',
     communitySite: 'Community',
     dateNotProvided: 'Date not listed',
@@ -326,9 +332,11 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
           {projectGroups.map((group, gi) => (
             <div class="job-group">
               <div class="job-header">
-                {group.icon && <img class="job-icon" src={group.icon} alt="" width="44" height="44" decoding="async" />}
                 <div>
-                  <p class="job-company">{group.company}</p>
+                  <p class="job-company">
+                    {group.company}
+                    {group.icon && <img class="inline-logo" src={group.icon} alt="" decoding="async" />}
+                  </p>
                   <p class="job-role">{formatRole(group.role)}</p>
                   <p class="job-meta">
                     {group.period}{group.location ? ` · ${group.location}` : ''}
@@ -504,7 +512,10 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
               <span class="message-author">{about.name}</span>
               <span class="message-time">{education.period}</span>
             </div>
-            <p class="message-title school-title"><svg class="school-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-6 9 6M4 9h16v12H4zM2 21h20M9 21v-6h6v6M8 11h1m6 0h1" /></svg>{education.school}</p>
+            <p class="message-title name-with-logo">
+              {education.school}
+              {education.icon && <img class="inline-logo" src={education.icon} alt="" decoding="async" />}
+            </p>
             <p class="message-summary">{education.department}</p>
             <blockquote class="quote-block">{education.detail}</blockquote>
             {education.courses && (
@@ -528,20 +539,36 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
           <div class="credential-groups">
             <section class="credential-group" aria-labelledby="certifications-title">
               <h2 class="message-title" id="certifications-title">{t.certifications}</h2>
-              <dl class="credential-list">
-                {certifications.map((cert) => (
-                  <div><dt>{cert.name}</dt><dd>{cert.date ?? t.dateNotProvided}</dd></div>
-                ))}
-              </dl>
+              <table class="cert-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{t.certName}</th>
+                    <th scope="col" class="cert-issuer">{t.certIssuer}</th>
+                    <th scope="col">{t.certDate}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {certifications.map((cert) => (
+                    <tr>
+                      <th scope="row">
+                        {cert.name}
+                        {cert.issuer && <span class="cert-issuer-inline">{cert.issuer}</span>}
+                      </th>
+                      <td class="cert-issuer">{cert.issuer}</td>
+                      <td class="cert-date">{cert.date ?? t.dateNotProvided}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </section>
             {education?.languages && education.languages.length > 0 && (
               <section class="credential-group" aria-labelledby="languages-title">
                 <h2 class="message-title" id="languages-title">{t.languages}</h2>
-                <dl class="credential-list">
+                <ul class="language-list">
                   {education.languages.map((language) => (
-                    <div><dt>{language.name}</dt><dd>{language.level}</dd></div>
+                    <li><span class="language-name">{language.name}</span><span class="level-badge">{language.level}</span></li>
                   ))}
-                </dl>
+                </ul>
               </section>
             )}
           </div>
@@ -1213,15 +1240,20 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     margin-bottom: var(--space-tight);
   }
 
-  .school-title {
+  .job-company,
+  .name-with-logo {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
   }
 
-  .school-icon {
-    flex-shrink: 0;
-    color: var(--text-secondary);
+  .inline-logo {
+    height: var(--logo-size);
+    width: auto;
+    padding: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--logo-plate-bg); /* light plate only in dark theme */
   }
 
   .message-summary {
@@ -1334,31 +1366,73 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
   }
 
   .credential-groups {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: var(--space-5);
   }
 
-  .credential-list > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+  .cert-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-bullet);
+  }
+
+  .cert-table th,
+  .cert-table td {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .cert-table tr > :last-child {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .cert-table thead th,
+  .cert-table td {
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+  }
+
+  .cert-table tbody th {
+    font-weight: 600;
+  }
+
+  .cert-issuer-inline {
+    display: none;
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+  }
+
+  .language-list {
+    list-style: none;
+  }
+
+  .language-list li {
+    display: flex;
+    align-items: center;
     gap: var(--space-3);
-    align-items: baseline;
     padding: var(--space-3) 0;
     border-bottom: 1px solid var(--border);
     font-size: var(--fs-bullet);
   }
 
-  .credential-list dt {
+  .language-name {
+    min-width: 6em;
     font-weight: 600;
   }
 
-  .credential-list dd {
-    color: var(--text-secondary);
-    font-size: var(--fs-sm);
-    text-align: right;
-    max-width: 18ch;
-    overflow-wrap: anywhere;
+  .level-badge {
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: var(--fs-xs);
   }
 
   .profile-experience-list {
@@ -1372,18 +1446,6 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
   .job-header {
     max-width: var(--content-max-width);
     margin: 0 0 var(--space-tight);
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .job-icon {
-    flex-shrink: 0;
-    object-fit: contain;
-    padding: var(--space-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--company-icon-bg);
   }
 
   .job-company {
@@ -1783,9 +1845,16 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
       margin-bottom: 0;
     }
 
-    .community-list,
-    .credential-groups {
+    .community-list {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cert-issuer {
+      display: none;
+    }
+
+    .cert-issuer-inline {
+      display: block;
     }
 
     .reactions {

@@ -37,7 +37,7 @@
   --content-padding-x-tablet: 2rem;
   --profile-panel-width: 360px;
   --control-size: 44px;
-  --company-icon-bg: #ffffff; /* Company marks are drawn for light backgrounds */
+  --logo-size: 1.75rem; /* 24px mark + 2px padding — company / school mark after its name */
   --tech-icon-size: 1rem;
   --tech-icon-bg: #ffffff;
   --community-icon-bg: #1a1d21; /* Preserve white official marks in both themes */
@@ -90,6 +90,7 @@
 }
 
 [data-theme='light'] {
+  --logo-plate-bg: transparent;
   --label-muted: #64748b;
   --bg: #ffffff;
   --bg-elevated: #f8f8f8;
@@ -107,6 +108,7 @@
 }
 
 [data-theme='dark'] {
+  --logo-plate-bg: #f0f0f2; /* marks are drawn for light backgrounds */
   --label-muted: #a1a1aa;
   --bg: #1a1d21;
   --bg-elevated: #222529;

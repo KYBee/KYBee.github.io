@@ -2,12 +2,12 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
-icon: /companies/samsung.jpg
+icon: /companies/samsung.png
 title: "백업 VOC 분석 운영 웹 개발"
-summary: "최소 하루 이상 걸리던 VOC 처리를 하루 안에 완료. 클라이언트 개발자가 서버 개발자에게 로그를 여러 번 요청해야 했던 과정을 직접 조회 방식으로 전환"
+summary: "최소 하루 이상 걸리던 VOC 처리를 하루 안에 완료. 클라이언트 개발자가 서버 개발자에게 로그를 거듭 요청하는 대신 직접 조회하도록 전환"
 bullets:
-  - "클라이언트 개발자가 주로 처리하던 조회 5가지를 선별해 웹 설계와 프론트엔드, 백엔드 개발 담당"
-  - "조회 조건을 입력하면 백엔드가 내부 API를 호출하거나 Lambda로 Athena 쿼리를 실행하고, 결과는 필터와 Markdown 내보내기로 분석"
+  - "클라이언트 개발자가 VOC를 확인할 때 가장 자주 쓰던 조회 5가지를 골라 웹으로 구현, 설계부터 프론트엔드·백엔드 개발까지 담당"
+  - "조회 조건을 입력하면 백엔드가 내부 API를 호출하거나 Lambda로 Athena 쿼리 실행. 결과는 필터와 Markdown 내보내기로 분석 가능"
   - "서버 개발자를 거치지 않고 필요한 정보와 로그를 직접 확인 가능"
 metric: "VOC 처리 최소 하루 이상 → 하루 안에 완료"
 tags: [Python, FastAPI, AWS Lambda, Athena, S3]

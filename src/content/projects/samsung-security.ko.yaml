@@ -2,13 +2,13 @@ company: "삼성전자"
 role: "Backend Engineer"
 period: "2023.01 – 현재"
 location: "수원"
-icon: /companies/samsung.jpg
+icon: /companies/samsung.png
 title: "취약 패키지 업데이트 분석과 PR 생성 자동화"
-summary: "취약 패키지 분석부터 업데이트 PR 생성까지 자동화해 현재도 주기적으로 운영. 여러 레거시 저장소의 Dependabot 보안 이슈마다 수정 방향을 정리하고 PR을 준비하던 업무가 대상"
+summary: "취약 패키지 분석부터 업데이트 PR 생성까지 자동화해 지금도 주기적으로 운영. 여러 레거시 저장소의 Dependabot 보안 이슈마다 수정 방향을 정리하고 PR을 준비하던 업무를 자동화"
 bullets:
-  - "GitHub Actions로 이슈를 패키지별로 묶고, LLM이 CVE와 현재 버전, 패키지 구성을 분석해 적용할 버전을 제안하는 Security Bot 개발"
+  - "GitHub Actions로 이슈를 패키지별로 묶고 LLM이 CVE와 현재 버전, 패키지 구성을 분석해 적용할 버전을 제안하는 Security Bot 개발"
   - "적용 버전이 명확하면 스크립트가 PR과 리뷰 요청 생성, 판단이 필요하면 후보 버전과 근거 기록"
-  - "담당자 검토 후 반영하는 절차 유지, 저장소별 처리 상태를 보는 웹 대시보드 추가"
+  - "반영 전 담당자 검토 절차는 유지하고 저장소별 처리 상태를 보는 웹 대시보드 추가"
 tags: [GitHub Actions, Python, LLM]
 lang: ko
 order: 35

@@ -9,14 +9,14 @@ links:
   email: kyb3634@gmail.com
 bullets:
   - "Build and operate the backend of a backup and restore service for tens of millions of users at Samsung Electronics. (Java, Spring Boot, AWS, Kafka)"
-  - "Measure user experience with operational logs, find failure causes, and improve service behavior and operations."
-  - "Automate repetitive analysis with AI agents and check existing behavior after changes with tests and code reviews. Hold the in-house Best Reviewer certification."
+  - "Find the failures real users hit in operational logs and fix their causes."
+  - "Cut analysis time from up to four hours to about ten minutes with AI agent automation. Hold the in-house Best Reviewer certification for code reviews."
 careerOverview:
-  summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, covering service features, operational log analysis, quality metrics and tools for everyday workflows."
+  summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, building service features and also handling operational log analysis, quality metrics and internal tools."
   responsibilities:
-    - "Build APIs and business logic with Java and Spring Boot, and operate an AWS-based microservice environment connecting databases, storage and messaging."
-    - "Process large volumes of operational logs to calculate user-perceived quality metrics, find failure causes and improve backup features and operations."
-    - "Reduce repetitive analysis and response work with VOC lookup tools, shared log query tools and AI agents, and check behavior after changes with tests and code reviews."
+    - "Build APIs and business logic with Java and Spring Boot, and run AWS-based microservices connected to databases, storage and messaging."
+    - "Calculate user-perceived quality metrics from large volumes of operational logs, then find failure causes and improve backup features and operations."
+    - "Cut repetitive analysis and response work by building a VOC lookup web tool, a shared log query tool and AI agents, and check behavior after changes with tests and code reviews."
   stack:
     - category: Backend
       items: [Java, Spring Boot, Python, FastAPI]

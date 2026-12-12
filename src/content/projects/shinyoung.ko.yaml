@@ -3,7 +3,7 @@ role: 개발 인턴 (IT기획팀)
 period: 2021.09 – 2021.12
 location: 서울
 icon: /companies/shinyoung.png
-summary: "MTS 리뉴얼의 화면과 모듈 점진 이전. Node.js 테스트 서버와 검증 항목을 먼저 보강하고, 단계마다 기존 버전과 실행 결과를 비교해 테스트 기준과 발견한 차이를 문서로 공유"
+summary: "MTS 리뉴얼에서 화면과 모듈을 단계적으로 이전. Node.js 테스트 서버와 검증 항목을 먼저 보강하고 단계마다 기존 버전과 실행 결과를 비교해 테스트 기준과 발견한 차이를 문서로 공유"
 tags: [JavaScript, Node.js]
 lang: ko
 order: 60
