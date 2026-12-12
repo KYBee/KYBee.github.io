@@ -531,6 +531,9 @@ content:
         label: 상세
         type: text
         required: true
+      - name: icon
+        label: 학교 아이콘 경로
+        type: string
       - name: courses
         label: 교육 과정
         type: object
@@ -595,6 +598,9 @@ content:
         label: 자격명
         type: string
         required: true
+      - name: issuer
+        label: 발급기관
+        type: string
       - name: date
         label: 취득일
         type: string

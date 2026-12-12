@@ -8,15 +8,15 @@ links:
   linkedin: https://www.linkedin.com/in/kybee/
   email: kyb3634@gmail.com
 bullets:
-  - "삼성전자에서 수천만 사용자 규모 백업, 복원 서비스의 백엔드 개발과 운영 (Java, Spring Boot, AWS, Kafka)"
-  - "운영 로그로 사용자 체감 품질 확인, 실패 원인을 찾아 서비스 기능과 운영 방식 개선"
-  - "반복되는 분석 업무를 AI Agent로 자동화, 테스트와 코드 리뷰로 변경 후 기존 동작 확인. 사내 Best Reviewer 자격 취득"
+  - "삼성전자에서 수천만 사용자 규모의 백업·복원 서비스 백엔드 개발과 운영 (Java, Spring Boot, AWS, Kafka)"
+  - "운영 로그에서 실제 사용자가 겪은 실패를 찾아 원인 수정"
+  - "AI Agent 자동화로 분석 시간을 최대 4시간에서 약 10분으로 단축. 코드 리뷰를 맡는 사내 Best Reviewer 자격 취득"
 careerOverview:
-  summary: "수천만 사용자가 이용하는 클라우드 백업·복원 서비스의 백엔드 개발과 운영. 서비스 기능 개발부터 운영 로그 분석, 품질 지표 관리와 업무 도구 개발까지 담당"
+  summary: "수천만 사용자가 쓰는 클라우드 백업·복원 서비스의 백엔드 개발과 운영. 기능 개발과 함께 운영 로그 분석, 품질 지표 관리, 업무 도구 개발까지 담당"
   responsibilities:
-    - "Java와 Spring Boot로 API와 비즈니스 로직을 개발하고, 데이터베이스·스토리지·메시징을 연동한 AWS 기반 MSA 환경에서 서비스 운영"
-    - "대규모 운영 로그를 가공해 사용자 체감 품질 지표 산출, 실패 원인을 찾아 백업 기능과 운영 방식 개선"
-    - "VOC 조회 웹, 팀 로그 조회 도구와 AI Agent 개발로 반복되는 분석·대응 업무 절감, 테스트와 코드 리뷰로 변경 후 동작 확인"
+    - "Java와 Spring Boot로 API와 비즈니스 로직 개발, 데이터베이스·스토리지·메시징을 연동한 AWS 기반 MSA 서비스 운영"
+    - "대규모 운영 로그로 사용자 체감 품질 지표를 산출하고 실패 원인을 찾아 백업 기능과 운영 방식 개선"
+    - "VOC 조회 웹, 팀 로그 조회 도구, AI Agent를 만들어 반복되는 분석·대응 업무 절감. 변경 후에는 테스트와 코드 리뷰로 동작 확인"
   stack:
     - category: 백엔드
       items: [Java, Spring Boot, Python, FastAPI]

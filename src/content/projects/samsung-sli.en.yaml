@@ -2,13 +2,13 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
-icon: /companies/samsung.jpg
+icon: /companies/samsung.png
 title: "SLI/SLO Anomaly Analysis and Reporting Automation"
 summary: "Cut analysis and reporting from up to four hours to about ten minutes. Automated the work of gathering logs and comparing them with server code each time a metric fell below its threshold."
 bullets:
+  - "Let engineers request analysis and check evidence in the original alert thread; measured the same task directly at about ten minutes."
   - "Split the work into log extraction, cause analysis, and reporting agents that group matching logs by transaction and use similar past incidents (RAG) and server code to narrow down causes."
-  - "Reviewed early results, updated agent instructions after incorrect conclusions, and saved reviewed error patterns for future analysis."
-  - "Let engineers request analysis and review evidence in the original alert thread; measured the same task directly at about ten minutes."
+  - "Reviewed early results and updated agent instructions after incorrect conclusions."
 metric: "Analysis and reporting time: up to 4 hours → ~10 minutes"
 tags: [Python, FastAPI, PySpark, RAG]
 lang: en

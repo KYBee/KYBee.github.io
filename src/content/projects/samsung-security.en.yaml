@@ -2,7 +2,7 @@ company: "Samsung Electronics"
 role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
-icon: /companies/samsung.jpg
+icon: /companies/samsung.png
 title: "Automating Vulnerable Package Analysis and Update PRs"
 summary: "Automated vulnerable package analysis through update PRs, still in regular use. Targeted the work of choosing a fix and preparing a PR for each Dependabot issue across several legacy repositories."
 bullets:

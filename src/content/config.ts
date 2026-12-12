@@ -85,6 +85,7 @@ const education = defineCollection({
     department: z.string(),
     period: z.string(),
     detail: z.string(),
+    icon: z.string().optional(),
     courses: z
       .array(
         z.object({
@@ -106,6 +107,7 @@ const certifications = defineCollection({
   type: 'data',
   schema: z.object({
     name: z.string(),
+    issuer: z.string().optional(),
     date: z.string().optional(),
     lang: langEnum,
     order: z.number(),
