@@ -13,3 +13,9 @@ metric: "일일 백업 체감 성공률 약 70% → 약 95%"
 tags: [Python, Airflow, PySpark, InfluxDB, Grafana]
 lang: ko
 order: 10
+metricValue: "약 70% → 약 95%"
+flow:
+  - "운영 로그"
+  - "Spark 가공"
+  - "Airflow 매일 산출"
+  - "Grafana 표시"

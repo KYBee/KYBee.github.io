@@ -13,3 +13,9 @@ metric: "Daily user-perceived backup success rate ~70% → ~95%"
 tags: [Python, Airflow, PySpark, InfluxDB, Grafana]
 lang: en
 order: 10
+metricValue: "~70% → ~95%"
+flow:
+  - "Operational logs"
+  - "Spark processing"
+  - "Daily Airflow run"
+  - "Grafana"

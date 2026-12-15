@@ -13,3 +13,11 @@ metric: "수동 단말 검증·리포팅 일일 자동화 (개인정보 검사 1
 tags: [Python, Test Automation, LLM]
 lang: ko
 order: 30
+metricValue: "18분 → 2분"
+metricLabel: "개인정보 검사"
+flow:
+  - "테스트 실행"
+  - "증빙 수집"
+  - "개인정보 마스킹"
+  - "실패 분류"
+  - "리포트 생성"

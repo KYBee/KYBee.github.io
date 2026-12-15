@@ -12,3 +12,8 @@ bullets:
 tags: [GitHub Actions, Python, LLM]
 lang: ko
 order: 35
+flow:
+  - "보안 이슈 묶기"
+  - "LLM 분석"
+  - "PR 생성"
+  - "담당자 검토"
