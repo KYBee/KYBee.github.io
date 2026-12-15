@@ -8,6 +8,7 @@ summary: "Brought VOC resolution from at least a day to within a day. Replaced r
 bullets:
   - "Turned the five lookups client developers used most when checking VOCs into a web tool, covering design, frontend, and backend development."
   - "From the entered conditions, the backend calls internal APIs or runs Athena queries through Lambda, with filters and Markdown export for analysis."
+  - "Later also built it as an MCP tool, now used by all client and server developers."
 metric: "VOC resolution: at least a day → within a day"
 tags: [Python, FastAPI, AWS Lambda, Athena, S3]
 lang: en

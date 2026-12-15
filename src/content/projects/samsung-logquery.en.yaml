@@ -4,7 +4,7 @@ period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.png
 title: "A Shared Log Query Tool with Jupyter and PySpark"
-summary: "Replaced the query code each teammate wrote in Jupyter with a shared interface, after support for the existing log analysis tool ended."
+summary: "Replaced the query code each teammate wrote in Jupyter with a shared interface, used often within the team after support for the existing log analysis tool ended."
 bullets:
   - "Built a shared interface that queries S3 logs with PySpark from a module, region, time period, and keyword."
   - "Flattened nested fields into columns and added keyword filtering so results can be used directly in further analysis."
