@@ -13,3 +13,4 @@ metric: "VOC 처리 최소 하루 이상 → 하루 안에 완료"
 tags: [Python, FastAPI, AWS Lambda, Athena, S3]
 lang: ko
 order: 25
+metricValue: "최소 하루 이상 → 하루 안에 완료"

@@ -12,3 +12,8 @@ bullets:
 tags: [GitHub Actions, Python, LLM]
 lang: en
 order: 35
+flow:
+  - "Group security issues"
+  - "LLM analysis"
+  - "PR creation"
+  - "Maintainer review"

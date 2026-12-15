@@ -13,3 +13,11 @@ metric: "Automated daily real-device testing & reporting (privacy check: 18 min 
 tags: [Python, Test Automation, LLM]
 lang: en
 order: 30
+metricValue: "18 min → 2 min"
+metricLabel: "Privacy check"
+flow:
+  - "Test run"
+  - "Evidence collection"
+  - "Personal data masking"
+  - "Failure classification"
+  - "Report"

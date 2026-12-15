@@ -88,10 +88,19 @@
 ```
 [아바타] 이름  소속·기간(또는 기간만)
          제목 (message-title)
+         성과 수치 — 큰 글씨 + 작은 설명 (metric-highlight, item.metricValue)
+         처리 흐름 — 단계 → 단계 한 줄 (flow-strip, item.flow)
          본문 요약 또는 불릿 (message-summary / message-bullets)
-         인용구 — 성과 수치 (quote-block, item.metric)
+         인용구 — 성과 수치 (quote-block, item.metric — metricValue가 없을 때만)
          리액션 pill + 기술 태그 (reactions / reaction-pill / tag-pill)
 ```
+
+- `# 업무-프로젝트` 카드의 성과 수치는 `metricValue`가 있으면 **제목 바로 아래**에 큰 글씨로 표시한다.
+  "이전 → 이후" 꼴이면 화살표 뒤쪽을 강조색으로 쓴다. 그 아래 작은 설명은 `metricLabel`이고, 비워 두면
+  `metric` 문장에서 `metricValue`를 뺀 나머지를 쓴다 (그래서 `metricValue`는 `metric` 문장 안의 글자 그대로 적는다).
+  `metricValue`가 없는 카드는 예전처럼 본문 아래 인용구(`quote-block`)로 `metric`을 표시한다
+- `flow`(선택, 2~6단계)는 카드의 처리 순서를 한 줄로 보여 준다. 단계 이름은 카드 본문에 이미 나온 말만 쓰고,
+  회사 내부 시스템명은 넣지 않는다. 순서가 있는 작업에만 쓰고 모든 카드에 채우지 않는다
 
 - `# 업무-프로젝트`에서는 message-time 자리에 `{item.company} · {item.period}` (예: "삼성전자 · 2023.09 – 현재")를
   쓴다 — 채널만 봐도 어느 회사 소속 업무인지 알 수 있게 하기 위함
@@ -150,6 +159,13 @@
 - 메뉴와 프로필이 열리면 배경을 inert 처리하고 포커스를 패널 안에 유지한다. 닫을 때 보이는 진입점으로 복귀한다.
   아이콘 버튼의 터치 영역은 `--control-size`를 사용한다
 
+### 인쇄 (PDF로 저장)
+
+- `Workspace.astro`의 `@media print` 규칙이 사이드바·상단 바·접이식 메뉴·프로필 패널·인쇄 버튼을 숨기고 본문만
+  한 단으로 남긴다. 종이 폭이 좁아 모바일 규칙이 함께 적용되므로, 인쇄 전용 규칙은 스타일 블록 맨 끝에 둔다
+- 인쇄하는 동안에는 밝은 테마로 바꿨다가 끝나면 되돌린다 (`beforeprint` / `afterprint`). 저장된 테마 설정은 바꾸지 않는다
+- 새 고정 요소(메뉴, 패널, 떠 있는 버튼 등)를 추가하면 인쇄 규칙의 숨김 목록에도 넣는다
+
 ### 프로필 카드 배열 (channel-intro, 프로필 패널)
 
 channel-intro 블록은 채널 섹션 밖, 메인 콘텐츠 최상단(모든 채널보다 위)에 독립적으로 위치한다. 내부 순서는
@@ -158,7 +174,8 @@ channel-intro 블록은 채널 섹션 밖, 메인 콘텐츠 최상단(모든 채
 1. 아바타
 2. 이름 / 직함 (`about.name` / `about.title`)
 3. 상태 — 초록 점 + `about.activityStatus` (예: "실시간 접속 중" / "Online now")
-4. 링크 버튼 — GitHub · Blog · LinkedIn · Email, 테두리 있는 pill/button 스타일 (아이콘 + 라벨, 가로 나열)
+4. 링크 버튼 — GitHub · Blog · LinkedIn · Email, 테두리 있는 pill/button 스타일 (아이콘 + 라벨, 가로 나열).
+   맨 끝에 같은 모양의 "PDF로 저장" 버튼(`[data-print]`)을 두며, 누르면 브라우저 인쇄 창이 열린다
 5. 소개 불릿 3개 (`about.bullets`)
 
 프로필 패널(사이드바 "김영빈 (나)" 클릭 시 열리는 우측 드로어)은 별도 레이아웃(Slack 멤버 프로필 스타일: 아바타 →

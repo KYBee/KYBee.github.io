@@ -1044,3 +1044,65 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     }
   });
 }
+
+for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
+  test(`${pagePath} shows headline results and flow steps right under work project titles`, async () => {
+    const html = await readFile(pagePath, 'utf8');
+    const section = html.match(/<section\b[^>]*id="work-projects"[^>]*>([\s\S]*?)<\/section>/u)?.[1];
+    assert.ok(section, 'Expected the work projects channel');
+
+    const cards = section.split(/(?=<div\b[^>]*class="message work-project")/u).slice(1);
+    assert.ok(cards.length > 0, 'Expected work project cards');
+    let highlighted = 0;
+    let withFlow = 0;
+    for (const card of cards) {
+      const highlights = card.match(/class="metric-highlight"/gu) ?? [];
+      const flows = [...card.matchAll(/<ol\b[^>]*class="flow-strip"[^>]*>([\s\S]*?)<\/ol>/gu)];
+      assert.ok(highlights.length <= 1, 'A card shows at most one headline result');
+      assert.ok(flows.length <= 1, 'A card shows at most one flow line');
+      if (highlights.length === 1) {
+        highlighted += 1;
+        assert.match(card, /<\/h2>\s*<p\b[^>]*class="metric-highlight"/u, 'The headline result follows the title');
+        assert.match(card, /class="metric-value"/u);
+        assert.doesNotMatch(card, /class="quote-block"/u, 'A headline result is not repeated as a quote');
+      }
+      for (const [, body] of flows) {
+        withFlow += 1;
+        const steps = findTags(body, 'li').length;
+        assert.ok(steps >= 2 && steps <= 6, `Expected 2 to 6 flow steps, got ${steps}`);
+        assert.ok(card.indexOf('class="flow-strip"') < card.indexOf('class="reactions"'), 'The flow line sits above the reactions');
+      }
+    }
+    assert.ok(highlighted > 0, 'Expected at least one headline result');
+    assert.ok(withFlow > 0, 'Expected at least one flow line');
+  });
+
+  test(`${pagePath} offers one print button beside the introduction links`, async () => {
+    const html = await readFile(pagePath, 'utf8');
+    const intro = html.match(/<div\b[^>]*class="channel-intro-links"[^>]*>([\s\S]*?)<\/div>/u);
+    assert.ok(intro, 'Expected introduction links');
+    const buttons = findTags(intro[1], 'button');
+    assert.equal(buttons.length, 1, 'Expected exactly one button among the introduction links');
+    assert.equal(buttons[0].attributes.type, 'button');
+    assert.match(buttons[0].source, /\sdata-print(?=[\s=>])/u);
+    assert.equal((html.match(/\sdata-print(?=[\s=>])/gu) ?? []).length, 1, 'Expected a single print trigger');
+  });
+}
+
+test('dist CSS hides navigation chrome when printing', async () => {
+  const cssFiles = (await readdir('dist/_astro'))
+    .filter((fileName) => fileName.endsWith('.css'))
+    .sort();
+  const combinedCss = (
+    await Promise.all(
+      cssFiles.map((fileName) => readFile(`dist/_astro/${fileName}`, 'utf8')),
+    )
+  ).join('\n');
+  const printBlocks = [...combinedCss.matchAll(/@media\s+print\s*\{/gu)];
+  assert.ok(printBlocks.length > 0, 'Expected print styles');
+  const printCss = combinedCss.slice(printBlocks[0].index);
+  for (const selector of ['.sidebar', '.topbar', '.drawer', '.profile-panel', '.print-button']) {
+    assert.ok(printCss.includes(selector), `Expected ${selector} in the print rules`);
+  }
+  assert.match(printCss, /display\s*:\s*none\s*!important/u);
+});

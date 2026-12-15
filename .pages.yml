@@ -390,6 +390,18 @@ content:
       - name: metric
         label: 성과 지표
         type: string
+      - name: metricValue
+        label: 성과 수치 (제목 아래 큰 글씨)
+        type: string
+      - name: metricLabel
+        label: 성과 수치 설명 (비우면 성과 지표에서 수치를 뺀 나머지)
+        type: string
+      - name: flow
+        label: 처리 흐름 단계
+        type: string
+        list:
+          max: 6
+          collapsible: false
       - name: tags
         label: 태그
         type: string
