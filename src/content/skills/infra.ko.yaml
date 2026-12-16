@@ -1,4 +1,4 @@
 category: Infra
-items: [AWS EC2, AWS EKS, AWS Lambda, S3, GitHub Actions]
+items: [AWS, GCP, Kubernetes]
 lang: ko
 order: 30
