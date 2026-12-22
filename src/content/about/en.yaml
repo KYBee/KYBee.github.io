@@ -10,7 +10,7 @@ links:
 bullets:
   - "Build and operate the backend of a backup and restore service for tens of millions of users at Samsung Electronics. (Java, Spring Boot, AWS, Kafka)"
   - "Find the failures real users hit in operational logs and fix their causes."
-  - "Cut analysis time from up to four hours to about ten minutes with AI agent automation. Hold the in-house Best Reviewer certification for code reviews."
+  - "Cut analysis time from up to four hours to about ten minutes with AI agent automation. Earned the in-house Best Reviewer certification by completing clean code and clean architecture training and related activities at work."
 careerOverview:
   summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, building service features and also handling operational log analysis, quality metrics and internal tools."
   responsibilities:
