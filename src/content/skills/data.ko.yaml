@@ -1,4 +1,4 @@
 category: Data
-items: [DynamoDB, RDS, Cassandra, MySQL, Kafka]
+items: [Kafka, PySpark, Airflow, Grafana]
 lang: ko
 order: 20
