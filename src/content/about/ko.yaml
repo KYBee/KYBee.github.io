@@ -8,13 +8,13 @@ links:
   linkedin: https://www.linkedin.com/in/kybee/
   email: kyb3634@gmail.com
 bullets:
-  - "삼성전자에서 수천만 사용자 규모의 백업·복원 서비스 백엔드 개발과 운영 (Java, Spring Boot, AWS, Kafka)"
-  - "운영 로그에서 실제 사용자가 겪은 실패를 찾아 원인 수정"
-  - "AI Agent 자동화로 분석 시간을 최대 4시간에서 약 10분으로 단축. 클린 코드·클린 아키텍처 교육 수료와 현업 활동을 거쳐 사내 Best Reviewer 자격 취득"
+  - "삼성전자에서 수천만 사용자 규모의 백업·복원 서비스 백엔드를 개발하고 운영합니다. 운영 로그에서 문제를 찾아 고치고, 반복되는 업무를 자동화해 효율을 높이는 일을 좋아합니다. (Java, Spring Boot, AWS, Kafka)"
+  - "운영 로그에서 실제 사용자가 겪은 실패를 찾아 원인을 고쳐 일일 백업 체감 성공률 약 70% → 약 95%"
+  - "지표 이상 분석과 보고를 AI Agent로 자동화해 최대 4시간 → 약 10분. 클린 코드·클린 아키텍처 교육 수료와 현업 활동을 거쳐 사내 Best Reviewer 자격 취득"
 careerOverview:
   summary: "수천만 사용자가 쓰는 클라우드 백업·복원 서비스의 백엔드 개발과 운영. 기능 개발과 함께 운영 로그 분석, 품질 지표 관리, 업무 도구 개발까지 담당"
   responsibilities:
-    - "Java와 Spring Boot로 API와 비즈니스 로직 개발, 데이터베이스·스토리지·메시징을 연동한 AWS 기반 MSA 서비스 운영"
+    - "Java와 Spring Boot로 API와 비즈니스 로직 개발, AWS 기반 MSA 서비스 운영"
     - "대규모 운영 로그로 사용자 체감 품질 지표를 산출하고 실패 원인을 찾아 백업 기능과 운영 방식 개선"
     - "VOC 조회 웹, 팀 로그 조회 도구, AI Agent를 만들어 반복되는 분석·대응 업무 절감. 변경 후에는 테스트와 코드 리뷰로 동작 확인"
   stack:
@@ -44,7 +44,7 @@ activities:
       - label: Linktrip GitHub
         url: https://github.com/sipe-team/5-2_link_trip
     url: https://sipe.team/
-    description: "5기 1차 미션에서 자체 디자인 시스템(@sipe-team/side)의 시맨틱 토큰, 접근성 훅, 반응형 Flex 컴포넌트 구현과 공식 홈페이지 레이아웃 마이그레이션. 2차 미션에서는 단톡방 대화 링크에서 장소를 추출해 공유 지도로 만드는 Linktrip의 장소 후보 필터링과 공유 화면 개발"
+    description: "자체 디자인 시스템(@sipe-team/side)의 시맨틱 토큰, 접근성 훅, 반응형 Flex 컴포넌트 구현과 공식 홈페이지 레이아웃 마이그레이션. 단톡방 링크에서 장소를 뽑아 공유 지도로 만드는 Linktrip의 장소 후보 필터링과 공유 화면 개발"
   - name: SSAFY
     role: 8기 Java 트랙 · 스터디장 · 멘토
     icon: /communities/ssafy.png
@@ -52,7 +52,7 @@ activities:
       - label: 출결 소명 생성기 GitHub
         url: https://github.com/ssafy-attendance/Server
     url: https://www.ssafy.com/
-    description: "8기 Java 트랙에서 Java, Spring과 알고리즘 학습, 알고리즘 스터디장 담당. 출결 소명서 생성 서비스를 직접 개발·배포해 운영, 현재는 멘토로 학습과 개발 경험 공유"
+    description: "Java, Spring과 알고리즘 학습, 알고리즘 스터디장 담당. 출결 소명서 생성 서비스를 직접 개발·배포해 운영, 현재는 멘토로 경험 공유"
   - name: GDSC CAU
     role: 웹 개발 학습 · MOA 개발
     icon: /communities/gdsc-cau.png
@@ -70,7 +70,7 @@ activities:
       - label: 배포 세션 자료
         url: https://github.com/KYBee/DeploymentSessionPiro20
     url: https://pirogramming.com/
-    description: "14기에서 팀장으로 습관 형성 챌린지 서비스 DOWITH의 기획·DB 모델링·개발과 AWS EC2 배포 주도, Python과 Django 기반 웹 개발 학습. 수료 후에도 15·16기 Django 환경 구축 세션과 17·20기 AWS EC2 배포 실습 세션을 진행하며 후배 기수와 경험 공유"
+    description: "팀장으로 습관 형성 챌린지 서비스 DOWITH의 기획·DB 모델링·개발과 AWS EC2 배포 주도, Python과 Django 기반 웹 개발 학습. 수료 후 15·16기 Django 환경 구축 세션과 17·20기 AWS EC2 배포 실습 세션 진행"
   - name: UMC
     role: 2기 Node.js 파트 · 팀 프로젝트 서버 개발
     icon: /communities/umc.svg
@@ -78,7 +78,7 @@ activities:
       - label: Money Heist GitHub
         url: https://github.com/No-Je/Money-Heist
     url: https://umc.makeus.in/
-    description: "드라마 공개에 맞춘 등장인물 성격 유형 테스트 웹 서비스를 파트원들과 팀을 이뤄 기획, Node.js와 AWS RDS 기반의 결과 매칭 API 개발과 배포 담당. 2기 중앙대 지부 Node.js 파트에서 Express와 MySQL 기반의 계층형 REST API 설계와 서버 구축 학습"
+    description: "드라마 공개에 맞춘 등장인물 성격 유형 테스트 웹 서비스를 파트원들과 기획, Node.js와 AWS RDS 기반 결과 매칭 API 개발과 배포 담당. 중앙대 지부에서 Express와 MySQL 기반 계층형 REST API 설계와 서버 구축 학습"
   - name: SOPT
     role: 26기 기획 파트 · Booster 기획·PM · 제16회 APPJAM 대상
     icon: /communities/sopt.png
