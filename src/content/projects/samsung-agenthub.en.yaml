@@ -9,7 +9,7 @@ bullets:
   - "Grouped tmux sessions by working directory and highlighted states that needed attention or intervention."
   - "Connected users directly to each session terminal to enter instructions and continue their work."
   - "Handled planning, Electron and React app development, and internal Tool Store deployment independently."
-metric: "Ranked #3 in recommendations among 15 tools"
+metric: "Ranked #3 in recommendations among 15 tools one month after release"
 tags: [TypeScript, React, Electron, tmux, WebSocket]
 lang: en
 order: 40

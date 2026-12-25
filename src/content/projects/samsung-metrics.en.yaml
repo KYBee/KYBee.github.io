@@ -4,12 +4,12 @@ period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.png
 title: "User-Perceived Backup and Restore Quality"
-summary: "Raised daily user-perceived backup success from about 70% to about 95%. Measured whether users actually finished backups and restores, which per-API success rates could not show."
+summary: "Raised daily user-perceived backup success from about 70% to about 95% in the roughly two years after introducing the metric. Measured whether users actually finished backups and restores, which per-API success rates could not show."
 bullets:
   - "Grouped API calls into complete user operations to define user-perceived success, and checked it against operational logs."
   - "Processed logs with Spark and calculated daily metrics with Airflow for Grafana, with failed tasks rerunnable from where they stopped."
   - "Used metrics by failure stage, region, and API to find causes and improve service behavior and operations."
-metric: "Daily user-perceived backup success rate ~70% → ~95%"
+metric: "Daily user-perceived backup success rate ~70% → ~95% (about two years after introducing the metric)"
 tags: [Python, Airflow, PySpark, InfluxDB, Grafana]
 lang: en
 order: 10
