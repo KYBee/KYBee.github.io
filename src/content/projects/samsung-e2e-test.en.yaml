@@ -6,10 +6,19 @@ icon: /companies/samsung.png
 title: "Mobile Backup E2E Test Automation and Daily Quality Reporting"
 summary: "Automated the daily manual runs and result compilation of real-device E2E verification, and cut the privacy check from 18 minutes to 2."
 bullets:
-  - "Analyzed client code, automated core scenarios on real devices, and built a daily pipeline covering test runs, evidence collection, personal data masking, failure classification, and reports."
+  - "Analyzed client code and automated core scenarios as real-device tests."
+  - "Built a daily pipeline covering test runs, evidence collection, personal data masking, failure classification, and reports."
   - "Visualized results as a device-and-test heatmap to find and fix tests that were repeatedly flaky on specific models."
   - "Added a messenger bot to request runs and check results, now used across the backup organization and partner teams."
 metric: "Automated daily real-device testing & reporting (privacy check: 18 min → 2 min)"
 tags: [Python, Test Automation, LLM]
 lang: en
 order: 30
+metricValue: "18 min → 2 min"
+metricLabel: "Privacy check"
+flow:
+  - "Test run"
+  - "Evidence collection"
+  - "Personal data masking"
+  - "Failure classification"
+  - "Report"

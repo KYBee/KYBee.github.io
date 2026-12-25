@@ -6,9 +6,15 @@ icon: /companies/samsung.png
 title: "Automating Vulnerable Package Analysis and Update PRs"
 summary: "Automated vulnerable package analysis through update PRs, still in regular use. Targeted the work of choosing a fix and preparing a PR for each Dependabot issue across several legacy repositories."
 bullets:
-  - "Built Security Bot: GitHub Actions groups issues by package, and an LLM analyzes CVE details, current versions, and package configurations to suggest a target version."
+  - "Built Security Bot, which groups security issues by package with GitHub Actions."
+  - "An LLM analyzes CVE details, current versions, and package configurations to suggest a target version."
   - "When the version is clear, a script opens a PR with a review request; cases needing a decision come with candidate versions and reasons."
   - "Kept maintainers reviewing before merge and added a dashboard of status across repositories."
 tags: [GitHub Actions, Python, LLM]
 lang: en
 order: 35
+flow:
+  - "Group security issues"
+  - "LLM analysis"
+  - "PR creation"
+  - "Maintainer review"

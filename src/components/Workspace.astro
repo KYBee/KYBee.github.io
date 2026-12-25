@@ -70,6 +70,29 @@ const workReactionSet: Record<string, number> = {
 
 const initials = 'YB';
 
+// Headline result under a project title: `metricValue` in large type, with a small label.
+// The label is `metricLabel`, or else the `metric` sentence with the value taken out.
+// A value written as "before → after" is split so the result after the arrow can be emphasized.
+const metricView = (item: { metric?: string; metricValue?: string; metricLabel?: string }) => {
+  const value = item.metricValue;
+  if (!value) return null;
+  const arrow = value.indexOf('→');
+  const hasOneArrow = arrow !== -1 && arrow === value.lastIndexOf('→');
+  const derivedLabel =
+    item.metric && item.metric.includes(value)
+      ? item.metric
+          .replace(value, ' ')
+          .replace(/\(\s*\)/g, ' ')
+          .replace(/\s+/g, ' ')
+          .replace(/^[\s:·,]+|[\s:·,]+$/g, '')
+      : '';
+  return {
+    before: hasOneArrow ? value.slice(0, arrow).trim() : '',
+    after: hasOneArrow ? value.slice(arrow + 1).trim() : value,
+    label: item.metricLabel ?? derivedLabel,
+  };
+};
+
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 const formatRole = (role: string) => role.replace(/\s*\(([^)]+)\)\s*$/, ' · $1');
 
@@ -106,6 +129,8 @@ const copy = {
     hamburgerLabel: '메뉴 열기',
     closeLabel: '닫기',
     themeLabel: '테마 전환',
+    printLabel: 'PDF로 저장',
+    flowLabel: '처리 흐름',
     also: '그 외',
     certifications: '자격증',
     languages: '어학',
@@ -160,6 +185,8 @@ const copy = {
     hamburgerLabel: 'Open menu',
     closeLabel: 'Close',
     themeLabel: 'Toggle theme',
+    printLabel: 'Save as PDF',
+    flowLabel: 'Flow',
     also: 'Also',
     certifications: 'Certifications',
     languages: 'Languages',
@@ -312,6 +339,10 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
           <span>Email</span>
         </a>
+        <button type="button" class="channel-intro-link print-button" data-print>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>{t.printLabel}</span>
+        </button>
       </div>
       <ul class="channel-intro-bullets">
         {about.bullets.map((bullet) => <li>{bullet}</li>)}
@@ -373,7 +404,9 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
         <h1># {t.channels['work-projects']}</h1>
         <p class="channel-topic">{t.workProjectsContext}</p>
       </header>
-      {samsungItems.map((item, i) => (
+      {samsungItems.map((item, i) => {
+        const metric = metricView(item);
+        return (
         <div class="message work-project" id={item.anchorId} tabindex="-1">
           <div class="avatar"><Avatar initials={initials} size={44} /></div>
           <div class="message-body">
@@ -382,13 +415,28 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
               <span class="message-time">{item.company} · {item.period}</span>
             </div>
             {item.title && <h2 class="message-title">{item.title}</h2>}
+            {metric && (
+              <p class="metric-highlight">
+                <strong class="metric-value">
+                  {metric.before && <span class="metric-before">{metric.before}</span>}
+                  {metric.before && <span class="metric-arrow">→</span>}
+                  <span class="metric-after">{metric.after}</span>
+                </strong>
+                {metric.label && <span class="metric-label">{metric.label}</span>}
+              </p>
+            )}
+            {item.flow && item.flow.length > 1 && (
+              <ol class="flow-strip" aria-label={t.flowLabel}>
+                {item.flow.map((step) => <li>{step}</li>)}
+              </ol>
+            )}
             {item.summary && <p class="message-summary">{item.summary}</p>}
             {item.bullets && (
               <ul class="message-bullets">
                 {item.bullets.map((bullet) => <li>{bullet}</li>)}
               </ul>
             )}
-            {item.metric && <blockquote class="quote-block">{item.metric}</blockquote>}
+            {item.metric && !metric && <blockquote class="quote-block">{item.metric}</blockquote>}
             <div class="reactions">
               {reactionSets[workReactionSet[item.anchorId] ?? i % reactionSets.length].map(([emoji, count]) => (
                 <span class="reaction-pill">
@@ -401,7 +449,8 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
             </div>
           </div>
         </div>
-      ))}
+        );
+      })}
     </section>
 
     <section id="community-activities" class="channel community-channel" tabindex="-1">
@@ -1163,6 +1212,13 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     color: var(--accent);
   }
 
+  .print-button {
+    background: transparent;
+    font-family: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+
   .message {
     --message-avatar-size: 44px;
     --message-avatar-font: var(--fs-sm);
@@ -1299,6 +1355,72 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     padding: var(--space-2) var(--space-3);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     margin: var(--space-tight) 0;
+  }
+
+  /* 성과 수치 — 제목 바로 아래 큰 글씨, 그 아래 작은 설명 */
+  .metric-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: var(--space-tight);
+  }
+
+  .metric-value {
+    font-size: var(--fs-metric-value);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-arrow {
+    color: var(--text-muted);
+    font-weight: 400;
+    margin: 0 0.3em;
+  }
+
+  .metric-after {
+    color: var(--accent);
+  }
+
+  .metric-label {
+    color: var(--text-muted);
+    font-size: var(--fs-tag);
+  }
+
+  /* 처리 흐름 — 단계 사이를 화살표로 잇는 한 줄 */
+  .flow-strip {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) 0;
+    margin-bottom: var(--space-tight);
+  }
+
+  .flow-strip li {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--fs-tag);
+    line-height: 1.4;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+  }
+
+  .flow-strip li + li {
+    margin-left: calc(var(--space-2) + 1.25em);
+    position: relative;
+  }
+
+  .flow-strip li + li::before {
+    content: '→';
+    position: absolute;
+    right: calc(100% + var(--space-1));
+    width: 1.25em;
+    text-align: center;
+    color: var(--text-muted);
   }
 
   .reactions {
@@ -1861,6 +1983,10 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
       row-gap: var(--space-1);
     }
 
+    .metric-value {
+      font-size: var(--fs-title-lg);
+    }
+
     .profile-panel {
       width: 100%;
     }
@@ -1903,6 +2029,66 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
       display: none;
     }
   }
+
+  /* ---------- Print / PDF로 저장 ----------
+     종이 폭은 좁아서 위의 모바일 규칙이 함께 적용된다. 여기서는 메뉴를 숨기고 한 단 문서로 정리한다. */
+  @media print {
+    .sidebar,
+    .topbar,
+    .drawer,
+    .drawer-backdrop,
+    .profile-backdrop,
+    .profile-panel,
+    .profile-hint,
+    .print-button {
+      display: none !important;
+    }
+
+    .workspace {
+      display: block;
+      min-height: 0;
+    }
+
+    .content {
+      margin-left: 0;
+      padding: 0;
+      /* 아바타·태그 배경색이 인쇄에서도 보이게 한다 */
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .channel,
+    .channel-intro {
+      padding: var(--space-5) 0;
+    }
+
+    .channel-header {
+      position: static;
+      break-after: avoid;
+    }
+
+    .message {
+      margin-bottom: var(--space-5);
+    }
+
+    .message:hover {
+      background: transparent;
+    }
+
+    .work-project,
+    .job-group,
+    .community-card,
+    .skill-group,
+    .credential-group {
+      break-inside: avoid;
+    }
+
+    .message-title,
+    .metric-highlight,
+    .flow-strip {
+      break-after: avoid;
+    }
+  }
 </style>
 
 <script>
@@ -1915,6 +2101,20 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
       html.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
     });
+  });
+
+  // PDF로 저장: 브라우저 인쇄 창을 연다. 인쇄하는 동안에는 밝은 테마로 맞춘다 (저장된 테마 설정은 건드리지 않는다).
+  document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((button) => {
+    button.addEventListener('click', () => window.print());
+  });
+  let themeBeforePrint: string | null = null;
+  window.addEventListener('beforeprint', () => {
+    themeBeforePrint = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
+  });
+  window.addEventListener('afterprint', () => {
+    if (themeBeforePrint) document.documentElement.setAttribute('data-theme', themeBeforePrint);
+    themeBeforePrint = null;
   });
 
   const hamburger = document.getElementById('hamburger');

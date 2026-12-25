@@ -8,13 +8,13 @@ links:
   linkedin: https://www.linkedin.com/in/kybee/
   email: kyb3634@gmail.com
 bullets:
-  - "Build and operate the backend of a backup and restore service for tens of millions of users at Samsung Electronics. (Java, Spring Boot, AWS, Kafka)"
-  - "Find the failures real users hit in operational logs and fix their causes."
-  - "Cut analysis time from up to four hours to about ten minutes with AI agent automation. Hold the in-house Best Reviewer certification for code reviews."
+  - "Build and operate the backend of a backup and restore service for tens of millions of users at Samsung Electronics. Enjoy finding and fixing problems in operational logs and automating repetitive work to make it more efficient. (Java, Spring Boot, AWS, Kafka)"
+  - "Find the failures real users hit in operational logs and fix their causes, raising the daily user-perceived backup success rate from about 70% to about 95%."
+  - "Automated metric anomaly analysis and reporting with AI agents, cutting it from up to four hours to about ten minutes. Earned the in-house Best Reviewer certification by completing clean code and clean architecture training and related activities at work."
 careerOverview:
   summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, building service features and also handling operational log analysis, quality metrics and internal tools."
   responsibilities:
-    - "Build APIs and business logic with Java and Spring Boot, and run AWS-based microservices connected to databases, storage and messaging."
+    - "Build APIs and business logic with Java and Spring Boot, and run AWS-based microservices."
     - "Calculate user-perceived quality metrics from large volumes of operational logs, then find failure causes and improve backup features and operations."
     - "Cut repetitive analysis and response work by building a VOC lookup web tool, a shared log query tool and AI agents, and check behavior after changes with tests and code reviews."
   stack:
@@ -44,7 +44,7 @@ activities:
       - label: Linktrip GitHub
         url: https://github.com/sipe-team/5-2_link_trip
     url: https://sipe.team/
-    description: "In the first mission of the 5th cohort, implemented semantic tokens, accessibility hooks, and responsive Flex components for the in-house design system (@sipe-team/side) and migrated layouts on the official website. In the second mission, developed place candidate filtering and shared map views for Linktrip, a service that extracts places from group chat links."
+    description: "Implemented semantic tokens, accessibility hooks, and responsive Flex components for the in-house design system (@sipe-team/side) and migrated layouts on the official website. Developed place candidate filtering and shared map views for Linktrip, a service that extracts places from group chat links."
   - name: SSAFY
     role: 8th cohort · Study group lead · Mentor
     icon: /communities/ssafy.png
@@ -52,7 +52,7 @@ activities:
       - label: Attendance generator GitHub
         url: https://github.com/ssafy-attendance/Server
     url: https://www.ssafy.com/
-    description: "Studied Java, Spring and algorithms in the 8th cohort's Java track and led an algorithm study group. Built, deployed and operated an attendance excuse generator, and now share learning and development experience as a mentor."
+    description: "Studied Java, Spring and algorithms and led an algorithm study group. Built, deployed and operated an attendance excuse generator, and now share experience as a mentor."
   - name: GDSC CAU
     role: Web development · MOA developer
     icon: /communities/gdsc-cau.png
@@ -70,7 +70,7 @@ activities:
       - label: Deployment session GitHub
         url: https://github.com/KYBee/DeploymentSessionPiro20
     url: https://pirogramming.com/
-    description: "As team lead in the 14th cohort, led planning, database modeling, development, and AWS EC2 deployment for DOWITH, a habit-building challenge service, while studying Python and Django web development. After graduating, led Django environment sessions for the 15th and 16th cohorts and AWS EC2 deployment sessions for the 17th and 20th cohorts."
+    description: "As team lead, led planning, database modeling, development, and AWS EC2 deployment for DOWITH, a habit-building challenge service, while studying Python and Django web development. After graduating, led Django environment sessions for the 15th and 16th cohorts and AWS EC2 deployment sessions for the 17th and 20th cohorts."
   - name: UMC
     role: 2nd cohort Node.js track · Team project backend developer
     icon: /communities/umc.svg
@@ -78,7 +78,7 @@ activities:
       - label: Money Heist GitHub
         url: https://github.com/No-Je/Money-Heist
     url: https://umc.makeus.in/
-    description: "With track teammates, planned a character personality test web service timed with a drama release, and built and deployed the result-matching API using Node.js and AWS RDS. Studied layered REST API design and server development with Express and MySQL in the 2nd cohort's Node.js track at Chung-Ang University."
+    description: "With track teammates, planned a character personality test web service timed with a drama release, and built and deployed the result-matching API using Node.js and AWS RDS. Studied layered REST API design and server development with Express and MySQL at the Chung-Ang University chapter."
   - name: SOPT
     role: 26th cohort Planning track · Booster planner & PM · 16th APPJAM Grand Prize
     icon: /communities/sopt.png
