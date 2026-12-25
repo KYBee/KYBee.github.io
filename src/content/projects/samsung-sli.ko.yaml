@@ -14,3 +14,9 @@ metric: "분석과 보고 시간 최대 4시간 → 약 10분"
 tags: [Python, FastAPI, PySpark, RAG]
 lang: ko
 order: 20
+metricValue: "최대 4시간 → 약 10분"
+flow:
+  - "알림"
+  - "로그 추출"
+  - "원인 분석"
+  - "리포팅"

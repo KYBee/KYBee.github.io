@@ -14,3 +14,9 @@ metric: "Analysis and reporting time: up to 4 hours → ~10 minutes"
 tags: [Python, FastAPI, PySpark, RAG]
 lang: en
 order: 20
+metricValue: "up to 4 hours → ~10 minutes"
+flow:
+  - "Alert"
+  - "Log extraction"
+  - "Cause analysis"
+  - "Report"

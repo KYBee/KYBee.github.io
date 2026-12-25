@@ -13,3 +13,4 @@ metric: "VOC resolution: at least a day → within a day"
 tags: [Python, FastAPI, AWS Lambda, Athena, S3]
 lang: en
 order: 25
+metricValue: "at least a day → within a day"
