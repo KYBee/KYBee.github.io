@@ -26,6 +26,7 @@ const entrySchemaMap = {
 const textEditorExceptions = {
   about: [
     'tagline',
+    'intro',
     'bullets',
     'careerOverview.summary',
     'careerOverview.responsibilities',

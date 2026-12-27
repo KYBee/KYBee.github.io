@@ -7,10 +7,10 @@ links:
   blog: https://nullnull.tistory.com
   linkedin: https://www.linkedin.com/in/kybee/
   email: kyb3634@gmail.com
+intro: "I build and operate the backend of a backup and restore service for tens of millions of users at Samsung Electronics. I enjoy finding and fixing problems in operational logs and automating repetitive work to make it more efficient. (Java, Spring Boot, AWS, Kafka)"
 bullets:
-  - "Build and operate the backend of a backup and restore service for tens of millions of users at Samsung Electronics. Enjoy finding and fixing problems in operational logs and automating repetitive work to make it more efficient. (Java, Spring Boot, AWS, Kafka)"
-  - "Find the failures real users hit in operational logs and fix their causes, raising the daily user-perceived backup success rate from about 70% to about 95%."
-  - "Automated metric anomaly analysis and reporting with AI agents, cutting it from up to four hours to about ten minutes. Earned the in-house Best Reviewer certification by completing clean code and clean architecture training and related activities at work."
+  - "Raised the daily user-perceived backup success rate from about 70% to about 95% by finding the failures real users hit in operational logs and fixing their causes."
+  - "Automated metric anomaly analysis and reporting with AI agents, cutting it from up to four hours to about ten minutes."
 careerOverview:
   summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, building service features and also handling operational log analysis, quality metrics and internal tools."
   responsibilities:
@@ -52,7 +52,7 @@ activities:
       - label: Attendance generator GitHub
         url: https://github.com/ssafy-attendance/Server
     url: https://www.ssafy.com/
-    description: "Studied Java, Spring and algorithms and led an algorithm study group. Built, deployed and operated an attendance excuse generator, and now share experience as a mentor."
+    description: "Studied Java, Spring and algorithms, led an algorithm study group, and now share experience as a mentor."
   - name: GDSC CAU
     role: Web development · MOA developer
     icon: /communities/gdsc-cau.png
@@ -60,7 +60,7 @@ activities:
       - label: MOA GitHub
         url: https://github.com/KYBee/Moa
     url: https://github.com/GDGoC-CAU
-    description: "Planned and built the delivery mate matching service MOA alone, including the frontend, backend, database and deployment, and incorporated feedback from club members. Studied web development weekly and shared development experience."
+    description: "Studied web development weekly and shared development experience."
   - name: Pirogramming
     role: 14th cohort · DOWITH team lead · Session speaker
     icon: /communities/pirogramming.png
@@ -83,7 +83,7 @@ activities:
     role: 26th cohort Planning track · Booster planner & PM · 16th APPJAM Grand Prize
     icon: /communities/sopt.png
     url: https://www.sopt.org/
-    description: "Won the Grand Prize at the 16th APPJAM. Led planning and project management for Booster, a print pre-order app, defining user flows, priorities and schedules and coordinating developers and designers."
+    description: "Served as planner and PM at the 16th APPJAM, coordinating developers and designers, and won the Grand Prize."
 status: Backend Engineer
 activityStatus: Online now
 affiliation: Samsung Electronics, Backend Engineer

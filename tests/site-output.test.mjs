@@ -5,9 +5,12 @@ import test from 'node:test';
 for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
   test(`${pagePath} uses only static project reaction examples`, async () => {
     const html = await readFile(pagePath, 'utf8');
-    const pills = html.match(/class="reaction-pill"/gu) ?? [];
+    const pills = [...html.matchAll(/<span\b[^>]*class="reaction-pill"[^>]*>([\s\S]*?)<\/span>/gu)];
 
     assert.equal(pills.length, 20);
+    for (const [, body] of pills) {
+      assert.match(body.trim(), /^\p{Extended_Pictographic}$/u, 'Decorative reactions show an emoji without a count');
+    }
     assert.doesNotMatch(html, /data-reaction-/u);
     assert.doesNotMatch(html, /reaction-action|reaction-launcher/u);
     assert.doesNotMatch(html, /workers\.dev|PUBLIC_REACTIONS_API_URL/u);
@@ -1077,6 +1080,25 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     assert.ok(withFlow > 0, 'Expected at least one flow line');
   });
 
+  test(`${pagePath} introduces with a paragraph followed by two results`, async () => {
+    const html = await readFile(pagePath, 'utf8');
+    const intro = html.match(/<p\b[^>]*class="channel-intro-text"[^>]*>([\s\S]*?)<\/p>\s*<ul\b[^>]*class="channel-intro-bullets"[^>]*>([\s\S]*?)<\/ul>/u);
+    assert.ok(intro, 'Expected an introduction paragraph right before the result bullets');
+    assert.ok(intro[1].trim().length > 0, 'Expected introduction text');
+    assert.equal(findTags(intro[2], 'li').length, 2, 'Expected two result bullets');
+    assert.doesNotMatch(intro[0], /Best Reviewer/u, 'Certifications stay in the education channel');
+  });
+
+  test(`${pagePath} carries the email address as text for printing`, async () => {
+    const html = await readFile(pagePath, 'utf8');
+    const links = html.match(/<div\b[^>]*class="channel-intro-links"[^>]*>([\s\S]*?)<\/div>/u);
+    assert.ok(links, 'Expected introduction links');
+    const mail = findTags(links[1], 'a').find(({ attributes }) => attributes.href?.startsWith('mailto:'));
+    assert.ok(mail, 'Expected an email link');
+    const address = links[1].match(/<span\b[^>]*class="email-address"[^>]*>([^<]*)<\/span>/u)?.[1];
+    assert.equal(address, mail.attributes.href.slice('mailto:'.length));
+  });
+
   test(`${pagePath} offers one print button beside the introduction links`, async () => {
     const html = await readFile(pagePath, 'utf8');
     const intro = html.match(/<div\b[^>]*class="channel-intro-links"[^>]*>([\s\S]*?)<\/div>/u);
@@ -1101,8 +1123,9 @@ test('dist CSS hides navigation chrome when printing', async () => {
   const printBlocks = [...combinedCss.matchAll(/@media\s+print\s*\{/gu)];
   assert.ok(printBlocks.length > 0, 'Expected print styles');
   const printCss = combinedCss.slice(printBlocks[0].index);
-  for (const selector of ['.sidebar', '.topbar', '.drawer', '.profile-panel', '.print-button']) {
+  for (const selector of ['.sidebar', '.topbar', '.drawer', '.profile-panel', '.print-button', '.email-label']) {
     assert.ok(printCss.includes(selector), `Expected ${selector} in the print rules`);
   }
   assert.match(printCss, /display\s*:\s*none\s*!important/u);
+  assert.match(printCss, /\.email-address[^{},]*\{\s*display\s*:\s*inline/u, 'Expected the email address to be printed');
 });

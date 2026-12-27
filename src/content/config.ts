@@ -49,6 +49,7 @@ const about = defineCollection({
       linkedin: z.string().url(),
       email: z.string().email(),
     }),
+    intro: z.string(),
     bullets: z.array(z.string()),
     careerOverview: z.object({
       summary: z.string(),

@@ -10,7 +10,7 @@
     개별 항목이 상세 카드로 렌더링된다 — 자세한 렌더링 규칙은 아래 "워크스페이스 채널 구조 & 콘텐츠 컨벤션" 참고
   - `sideProjects/` — 사이드 프로젝트 (`# 사이드-프로젝트` 채널)
   - `about/` — 프로필 패널·채널 인트로에 쓰이는 개인 정보 전체 (이름, 타이틀, 상태 문구, 소속, 하는 일, 관심사, 강점,
-    출몰지역, 링크, 소개 불릿 등). 필드 목록은 `src/content/config.ts`의 `about` 스키마가 최종 소스
+    출몰지역, 링크, 소개 문단, 성과 불릿 등). 필드 목록은 `src/content/config.ts`의 `about` 스키마가 최종 소스
   - `education/` — 학력
   - `certifications/` — 자격증
   - `skills/` — 기술 스택 (카테고리별)
@@ -76,6 +76,7 @@
   프로젝트 anchor는 ko/en에서 같게 유지한다. 소개에는 업무 프로젝트·커뮤니티 내부 바로가기를 넣지 않는다
 - `about.activities`는 `{ name, url, description, role?, icon?, links? }` 배열이다. 커뮤니티는 공식 아이콘·역할·활동 설명·외부 링크를 담은 카드로 렌더링하며 768px 이하 1열, 그 이상 2열이다. 공식 아이콘은 `public/communities/`에 저장하고 `SOURCES.md`에 출처를 기록한다. 커뮤니티는 별도 채널에 표시하고 사이드 프로젝트와 채널 구분선으로 나눈다.
 - 프로필에는 `about.experienceAreas`를 표시한다. 커뮤니티, 잘하는 것, 출몰지역, 분야별 기술 목록은 프로필에 넣지 않는다.
+- `about.activities`의 description에는 역할과 활동만 쓴다. `sideProjects/`에 있는 결과물 설명은 반복하지 않는다.
 - `about.careerOverview`의 summary/responsibilities를 현재 재직 중인 회사의 소개에 사용한다.
 - `education.languages`는 `{ name, level }` 배열이다. 자격증은 이름·발급기관(`issuer`)·취득일 3칸 표(최신순, `order`가 작을수록 최근), 어학은 언어명과 수준 배지로 표시한다. 768px 이하에서는 발급기관을 이름 아래에 둔다
 - 인턴/이전 회사(신영증권, 마인즈랩 등 `projects/`의 나머지 그룹)는 `# 경력`에만 한 줄 요약으로 남고 `# 업무-프로젝트`에는
@@ -92,7 +93,7 @@
          처리 흐름 — 단계 → 단계 한 줄 (flow-strip, item.flow)
          본문 요약 또는 불릿 (message-summary / message-bullets)
          인용구 — 성과 수치 (quote-block, item.metric — metricValue가 없을 때만)
-         리액션 pill + 기술 태그 (reactions / reaction-pill / tag-pill)
+         리액션 이모지 + 기술 태그 (reactions / reaction-pill / tag-pill)
 ```
 
 - `# 업무-프로젝트` 카드의 성과 수치는 `metricValue`가 있으면 **제목 바로 아래**에 큰 글씨로 표시한다.
@@ -104,6 +105,7 @@
 
 - `# 업무-프로젝트`에서는 message-time 자리에 `{item.company} · {item.period}` (예: "삼성전자 · 2023.09 – 현재")를
   쓴다 — 채널만 봐도 어느 회사 소속 업무인지 알 수 있게 하기 위함
+- 리액션은 고정된 장식이므로 이모지만 쓰고 숫자를 붙이지 않는다 (실제 반응 수로 읽히지 않게)
 - 카드 디자인·리액션 이모지·태그 스타일은 변경하지 않고 그대로 재사용한다
 
 **`# 경력`·`# 기술`은 예외**: 회사/항목마다 아바타·이름을 반복해서 게시글로 나누지 않는다. 채널 전체가
@@ -163,6 +165,7 @@
 
 - `Workspace.astro`의 `@media print` 규칙이 사이드바·상단 바·접이식 메뉴·프로필 패널·인쇄 버튼을 숨기고 본문만
   한 단으로 남긴다. 종이 폭이 좁아 모바일 규칙이 함께 적용되므로, 인쇄 전용 규칙은 스타일 블록 맨 끝에 둔다
+- 소개의 Email 링크는 화면에서 라벨만, 인쇄에서는 주소를 글자로 표시한다 (`.email-label` / `.email-address`)
 - 인쇄하는 동안에는 밝은 테마로 바꿨다가 끝나면 되돌린다 (`beforeprint` / `afterprint`). 저장된 테마 설정은 바꾸지 않는다
 - 새 고정 요소(메뉴, 패널, 떠 있는 버튼 등)를 추가하면 인쇄 규칙의 숨김 목록에도 넣는다
 
@@ -176,7 +179,8 @@ channel-intro 블록은 채널 섹션 밖, 메인 콘텐츠 최상단(모든 채
 3. 상태 — 초록 점 + `about.activityStatus` (예: "실시간 접속 중" / "Online now")
 4. 링크 버튼 — GitHub · Blog · LinkedIn · Email, 테두리 있는 pill/button 스타일 (아이콘 + 라벨, 가로 나열).
    맨 끝에 같은 모양의 "PDF로 저장" 버튼(`[data-print]`)을 두며, 누르면 브라우저 인쇄 창이 열린다
-5. 소개 불릿 3개 (`about.bullets`)
+5. 소개 문단 (`about.intro`, 불릿 없이 두 문장)
+6. 성과 불릿 2개 (`about.bullets`). 자격은 여기 쓰지 않고 `certifications/`에만 둔다
 
 프로필 패널(사이드바 "김영빈 (나)" 클릭 시 열리는 우측 드로어)은 별도 레이아웃(Slack 멤버 프로필 스타일: 아바타 →
 이름/상태 → 연락처 정보 → 내 소개 필드 리스트)을 쓰며 channel-intro와 순서가 다르다 — 용도(채널 첫인상 vs 상세

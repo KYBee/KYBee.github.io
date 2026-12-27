@@ -71,8 +71,12 @@ content:
             label: 이메일
             type: string
             required: true
+      - name: intro
+        label: 소개 문단
+        type: text
+        required: true
       - name: bullets
-        label: 핵심 소개
+        label: 대표 성과
         type: text
         required: true
         list: true
@@ -227,6 +231,10 @@ content:
             label: Email
             type: string
             required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
       - name: bullets
         label: Highlights
         type: text
