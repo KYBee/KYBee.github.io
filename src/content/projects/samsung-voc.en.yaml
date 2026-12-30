@@ -3,14 +3,13 @@ role: "Backend Engineer"
 period: "Jan 2023 – Present"
 location: "Suwon"
 icon: /companies/samsung.png
-title: "Building a Web Tool for Backup VOC Analysis"
-summary: "Brought VOC resolution from at least a day to within a day. Replaced repeated log requests to server developers with lookups client developers run themselves."
+title: "Building a Web Tool for Analyzing Backup Customer Issue Reports (VOC)"
+summary: "Replaced repeated log requests to server developers with lookups client developers run themselves. VOC resolution, which used to take a day or more, is now done within a day."
 bullets:
   - "Turned the five lookups client developers used most when checking VOCs into a web tool, covering design, frontend, and backend development."
   - "From the entered conditions, the backend calls internal APIs or runs Athena queries through Lambda, with filters and Markdown export for analysis."
-  - "Later also built it as an MCP tool, now used by all client and server developers."
-metric: "VOC resolution: at least a day → within a day"
+  - "Later also built it as an MCP tool, now used by both client and server developers."
+metric: "Client developers now run the log lookups they used to request from server developers, with VOCs resolved within a day"
 tags: [Python, FastAPI, AWS Lambda, Athena, S3]
 lang: en
 order: 25
-metricValue: "at least a day → within a day"

@@ -14,9 +14,9 @@ bullets:
 careerOverview:
   summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, building service features and also handling operational log analysis, quality metrics and internal tools."
   responsibilities:
-    - "Build APIs and business logic with Java and Spring Boot, and run AWS-based microservices."
+    - "Develop server features for regular Galaxy backup and Temporary Cloud Backup in Java and Spring Boot, and operate the microservices on AWS EKS with Kafka, DynamoDB, Cassandra and S3."
     - "Calculate user-perceived quality metrics from large volumes of operational logs, then find failure causes and improve backup features and operations."
-    - "Cut repetitive analysis and response work by building a VOC lookup web tool, a shared log query tool and AI agents, and check behavior after changes with tests and code reviews."
+    - "Cut repetitive analysis and response work by building a lookup web tool for customer issue reports (VOC), a shared log query tool and AI agents, and check behavior after changes with tests and code reviews."
   stack:
     - category: Backend
       items: [Java, Spring Boot, Python, FastAPI]
