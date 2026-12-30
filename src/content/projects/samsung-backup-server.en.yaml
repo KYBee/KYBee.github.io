@@ -1,0 +1,15 @@
+company: "Samsung Electronics"
+role: "Backend Engineer"
+period: "Jan 2023 – Present"
+location: "Suwon"
+icon: /companies/samsung.png
+title: "Samsung Cloud Backup and Restore, and Temporary Cloud Backup Servers"
+summary: "Servers that store Galaxy device data in the cloud and restore it to the same or a new device. Develop, operate and maintain both the regular backup that runs automatically and Temporary Cloud Backup, which keeps data for up to 30 days while a device is replaced or repaired."
+links:
+  - label: "Temporary Cloud Backup launch news"
+    url: "https://news.samsung.com/global/samsung-electronics-globally-rolls-out-temporary-cloud-backup"
+  - label: "About Samsung Cloud"
+    url: "https://www.samsung.com/us/apps/samsung-cloud/"
+tags: [Java, Spring Boot, Kafka, DynamoDB, Cassandra, S3, AWS EKS]
+lang: en
+order: 5

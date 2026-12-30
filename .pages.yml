@@ -410,6 +410,19 @@ content:
         list:
           max: 6
           collapsible: false
+      - name: links
+        label: 관련 링크
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 링크 이름
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
       - name: tags
         label: 태그
         type: string

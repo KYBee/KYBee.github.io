@@ -1,0 +1,15 @@
+company: "삼성전자"
+role: "Backend Engineer"
+period: "2023.01 – 현재"
+location: "수원"
+icon: /companies/samsung.png
+title: "삼성 클라우드 백업·복원, 임시 클라우드 백업 서버 개발과 운영"
+summary: "갤럭시 기기의 데이터를 클라우드에 저장하고 같은 기기나 새 기기로 복원하는 서버. 평소에 자동으로 백업하는 상시 백업과, 기기 교체나 수리 때 데이터를 최대 30일간 보관하는 임시 클라우드 백업의 기능 개발과 운영, 유지보수 담당"
+links:
+  - label: "임시 클라우드 백업 출시 뉴스"
+    url: "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%AC%B4%EB%A3%8C%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EB%B3%B4%EA%B4%80%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94"
+  - label: "삼성 클라우드 서비스 소개"
+    url: "https://www.samsung.com/sec/apps/samsung-cloud/"
+tags: [Java, Spring Boot, Kafka, DynamoDB, Cassandra, S3, AWS EKS]
+lang: ko
+order: 5

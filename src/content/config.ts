@@ -17,6 +17,10 @@ const projects = defineCollection({
     metricValue: z.string().optional(),
     metricLabel: z.string().optional(),
     flow: z.array(z.string()).max(6).optional(),
+    links: z.array(z.object({
+      label: z.string(),
+      url: z.string().url(),
+    })).optional(),
     tags: z.array(z.string()).default([]),
     lang: langEnum,
     order: z.number(),

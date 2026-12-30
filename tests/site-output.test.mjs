@@ -7,7 +7,7 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     const html = await readFile(pagePath, 'utf8');
     const pills = [...html.matchAll(/<span\b[^>]*class="reaction-pill"[^>]*>([\s\S]*?)<\/span>/gu)];
 
-    assert.equal(pills.length, 20);
+    assert.equal(pills.length, 22);
     for (const [, body] of pills) {
       assert.match(body.trim(), /^\p{Extended_Pictographic}$/u, 'Decorative reactions show an emoji without a count');
     }
@@ -23,7 +23,7 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     const projectMessages = findTags(html, 'div').filter((tag) =>
       tag.attributes.class?.split(/\s+/u).includes('work-project'),
     );
-    assert.equal(projectMessages.length, 7);
+    assert.equal(projectMessages.length, 8);
     const ids = findTags(html, 'div').map((tag) => tag.attributes.id);
     for (const { attributes: { id } } of projectMessages) {
       assert.equal(ids.filter((destination) => id === destination).length, 1, `Invalid project destination: ${id}`);
@@ -31,6 +31,19 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     const intro = html.match(/<div\b[^>]*class="channel-intro-links"[^>]*>([\s\S]*?)<\/div>/u);
     assert.ok(intro, 'Expected introduction links');
     assert.doesNotMatch(intro[1], /href="#(?:work-projects|community-activities)"/u, 'Internal introduction shortcuts should be removed');
+  });
+
+  test(`${pagePath} links the backup server project to official pages`, async () => {
+    const html = await readFile(pagePath, 'utf8');
+    const groups = [...html.matchAll(/<div\b[^>]*class="project-links"[^>]*>([\s\S]*?)<\/div>/gu)];
+    assert.equal(groups.length, 1);
+    const links = findTags(groups[0][1], 'a');
+    assert.equal(links.length, 2);
+    for (const { attributes } of links) {
+      assert.match(attributes.href, /^https:\/\/(?:news|www)\.samsung\.com\//u);
+      assert.equal(attributes.target, '_blank');
+      assert.ok(attributes.rel?.split(/\s+/u).includes('noopener'));
+    }
   });
 
   test(`${pagePath} shows linked community activities in the main page`, async () => {
