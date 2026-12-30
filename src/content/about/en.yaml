@@ -41,8 +41,6 @@ activities:
     links:
       - label: side GitHub
         url: https://github.com/sipe-team/side
-      - label: Linktrip GitHub
-        url: https://github.com/sipe-team/5-2_link_trip
     url: https://sipe.team/
     description: "Implemented semantic tokens, accessibility hooks, and responsive Flex components for the in-house design system (@sipe-team/side) and migrated layouts on the official website. Developed place candidate filtering and shared map views for Linktrip, a service that extracts places from group chat links."
   - name: SSAFY

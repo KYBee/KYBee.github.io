@@ -41,8 +41,6 @@ activities:
     links:
       - label: side GitHub
         url: https://github.com/sipe-team/side
-      - label: Linktrip GitHub
-        url: https://github.com/sipe-team/5-2_link_trip
     url: https://sipe.team/
     description: "자체 디자인 시스템(@sipe-team/side)의 시맨틱 토큰, 접근성 훅, 반응형 Flex 컴포넌트 구현과 공식 홈페이지 레이아웃 마이그레이션. 단톡방 링크에서 장소를 뽑아 공유 지도로 만드는 Linktrip의 장소 후보 필터링과 공유 화면 개발"
   - name: SSAFY

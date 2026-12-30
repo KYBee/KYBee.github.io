@@ -54,7 +54,7 @@ for (const pagePath of ['dist/index.html', 'dist/en/index.html']) {
     assert.ok(list, 'Expected community activities in main content');
     const links = findTags(list, 'a');
     assert.deepEqual(links.map(({ attributes }) => attributes.href), [
-      'https://sipe.team/', 'https://github.com/sipe-team/side', 'https://github.com/sipe-team/5-2_link_trip',
+      'https://sipe.team/', 'https://github.com/sipe-team/side',
       'https://www.ssafy.com/', 'https://github.com/ssafy-attendance/Server',
       'https://github.com/GDGoC-CAU', 'https://github.com/KYBee/Moa',
       'https://pirogramming.com/', 'https://github.com/DOWITH-Developer/DOWITH', 'https://github.com/KYBee/DeploymentSessionPiro20',
