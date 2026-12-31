@@ -14,9 +14,9 @@ bullets:
 careerOverview:
   summary: "Develop and operate the backend of a cloud backup and restore service used by tens of millions of people, building service features and also handling operational log analysis, quality metrics and internal tools."
   responsibilities:
-    - "Build APIs and business logic with Java and Spring Boot, and run AWS-based microservices."
+    - "Develop server features for regular Galaxy backup and Temporary Cloud Backup in Java and Spring Boot, and operate the microservices on AWS EKS with Kafka, DynamoDB, Cassandra and S3."
     - "Calculate user-perceived quality metrics from large volumes of operational logs, then find failure causes and improve backup features and operations."
-    - "Cut repetitive analysis and response work by building a VOC lookup web tool, a shared log query tool and AI agents, and check behavior after changes with tests and code reviews."
+    - "Cut repetitive analysis and response work by building a lookup web tool for customer issue reports (VOC), a shared log query tool and AI agents, and check behavior after changes with tests and code reviews."
   stack:
     - category: Backend
       items: [Java, Spring Boot, Python, FastAPI]
@@ -41,8 +41,6 @@ activities:
     links:
       - label: side GitHub
         url: https://github.com/sipe-team/side
-      - label: Linktrip GitHub
-        url: https://github.com/sipe-team/5-2_link_trip
     url: https://sipe.team/
     description: "Implemented semantic tokens, accessibility hooks, and responsive Flex components for the in-house design system (@sipe-team/side) and migrated layouts on the official website. Developed place candidate filtering and shared map views for Linktrip, a service that extracts places from group chat links."
   - name: SSAFY

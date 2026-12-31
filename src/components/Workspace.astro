@@ -58,6 +58,7 @@ const reactionSets: string[][] = [
 
 // Keep each project's decorative reactions stable when other projects are removed.
 const workReactionSet: Record<string, number> = {
+  'project-samsung-backup-server': 2,
   'project-samsung-metrics': 0,
   'project-samsung-sli': 1,
   'project-samsung-voc': 2,
@@ -439,6 +440,13 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
               </ul>
             )}
             {item.metric && !metric && <blockquote class="quote-block">{item.metric}</blockquote>}
+            {item.links && item.links.length > 0 && (
+              <div class="project-links">
+                {item.links.map((link) => (
+                  <a href={link.url} target="_blank" rel="noopener">{link.label} <span aria-hidden="true">↗</span></a>
+                ))}
+              </div>
+            )}
             <div class="reactions">
               {reactionSets[workReactionSet[item.anchorId] ?? i % reactionSets.length].map((emoji) => (
                 <span class="reaction-pill">{emoji}</span>
@@ -1655,14 +1663,19 @@ const channelOrder = ['experience', 'work-projects', 'community-activities', 'si
     overflow-wrap: anywhere;
   }
 
-  .community-links {
+  .community-links,
+  .project-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
+  }
+
+  .community-links {
     margin-top: auto;
   }
 
-  .community-links a {
+  .community-links a,
+  .project-links a {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);

@@ -14,7 +14,7 @@ bullets:
 careerOverview:
   summary: "수천만 사용자가 쓰는 클라우드 백업·복원 서비스의 백엔드 개발과 운영. 기능 개발과 함께 운영 로그 분석, 품질 지표 관리, 업무 도구 개발까지 담당"
   responsibilities:
-    - "Java와 Spring Boot로 API와 비즈니스 로직 개발, AWS 기반 MSA 서비스 운영"
+    - "갤럭시 기기 상시 백업과 임시 클라우드 백업의 서버 기능을 Java, Spring Boot로 개발하고, AWS EKS 위에서 Kafka·DynamoDB·Cassandra·S3 기반 MSA 서비스 운영"
     - "대규모 운영 로그로 사용자 체감 품질 지표를 산출하고 실패 원인을 찾아 백업 기능과 운영 방식 개선"
     - "VOC 조회 웹, 팀 로그 조회 도구, AI Agent를 만들어 반복되는 분석·대응 업무 절감. 변경 후에는 테스트와 코드 리뷰로 동작 확인"
   stack:
@@ -41,8 +41,6 @@ activities:
     links:
       - label: side GitHub
         url: https://github.com/sipe-team/side
-      - label: Linktrip GitHub
-        url: https://github.com/sipe-team/5-2_link_trip
     url: https://sipe.team/
     description: "자체 디자인 시스템(@sipe-team/side)의 시맨틱 토큰, 접근성 훅, 반응형 Flex 컴포넌트 구현과 공식 홈페이지 레이아웃 마이그레이션. 단톡방 링크에서 장소를 뽑아 공유 지도로 만드는 Linktrip의 장소 후보 필터링과 공유 화면 개발"
   - name: SSAFY
